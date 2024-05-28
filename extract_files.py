@@ -33,7 +33,7 @@ def extract_files(source_dir, regex_pattern_a, regex_pattern_na, destination_dir
                 
 source_dir = "/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/data/ALC"
 regex_pattern_a = r'^ses(10|30)\d*$'
-regex_pattern_na = r'^ses(20|40|50|60)\d*$'
+regex_pattern_na = r'^ses(20|40)\d*$'
 # destination_dir can be changed. 
 destination_dir = "/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection"
 extract_files(source_dir,regex_pattern_a, regex_pattern_na, destination_dir)

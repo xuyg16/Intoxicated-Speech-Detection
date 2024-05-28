@@ -42,7 +42,7 @@ def extract_all(source_dir_intoxicated, source_dir_sober, out_file):
 
 # print(extract_features_opensmile_Functionals("/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/data/ALC/ses1006/0061006025_m_00.wav"))
 # print(extract_features_opensmile_LLDs("/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/data/ALC/ses1006/0061006025_m_00.wav"))
-source_dir_intoxicated = "/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/a_audios"
-source_dir_sober = "/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/na_audios" 
-out_file = "feature_extraction.json" 
+source_dir_intoxicated = "/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/intoxicated_audios"
+source_dir_sober = "/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/sober_audios" 
+out_file = "feature_extraction_all.json" 
 extract_all(source_dir_intoxicated, source_dir_sober, out_file)
