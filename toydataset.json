@@ -1,0 +1,1616 @@
+{
+    "0061006001_h_00.wav": {
+        "condiction": "intoxicated",
+        "features": {
+            "F0semitoneFrom27.5Hz_sma3nz_amean": [
+                36.13724899291992
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_meanFallingSlope": [
+                414.7177734375
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_meanRisingSlope": [
+                241.18247985839844
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_pctlrange0-2": [
+                6.611644744873047
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_percentile20.0": [
+                33.236568450927734
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_percentile50.0": [
+                36.24586868286133
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_percentile80.0": [
+                39.84821319580078
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_stddevFallingSlope": [
+                777.6867065429688
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_stddevNorm": [
+                0.14932166039943695
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_stddevRisingSlope": [
+                162.0260467529297
+            ],
+            "F1amplitudeLogRelF0_sma3nz_amean": [
+                -115.75511169433594
+            ],
+            "F1amplitudeLogRelF0_sma3nz_stddevNorm": [
+                -0.7893661856651306
+            ],
+            "F1bandwidth_sma3nz_amean": [
+                1294.2203369140625
+            ],
+            "F1bandwidth_sma3nz_stddevNorm": [
+                0.1691581755876541
+            ],
+            "F1frequency_sma3nz_amean": [
+                627.7409057617188
+            ],
+            "F1frequency_sma3nz_stddevNorm": [
+                0.23567628860473633
+            ],
+            "F2amplitudeLogRelF0_sma3nz_amean": [
+                -114.24913787841797
+            ],
+            "F2amplitudeLogRelF0_sma3nz_stddevNorm": [
+                -0.7654482126235962
+            ],
+            "F2bandwidth_sma3nz_amean": [
+                945.197265625
+            ],
+            "F2bandwidth_sma3nz_stddevNorm": [
+                0.5258604884147644
+            ],
+            "F2frequency_sma3nz_amean": [
+                1654.19091796875
+            ],
+            "F2frequency_sma3nz_stddevNorm": [
+                0.13565723598003387
+            ],
+            "F3amplitudeLogRelF0_sma3nz_amean": [
+                -117.45022583007812
+            ],
+            "F3amplitudeLogRelF0_sma3nz_stddevNorm": [
+                -0.7141802906990051
+            ],
+            "F3bandwidth_sma3nz_amean": [
+                810.2642822265625
+            ],
+            "F3bandwidth_sma3nz_stddevNorm": [
+                0.5020517110824585
+            ],
+            "F3frequency_sma3nz_amean": [
+                2681.3212890625
+            ],
+            "F3frequency_sma3nz_stddevNorm": [
+                0.11509998142719269
+            ],
+            "HNRdBACF_sma3nz_amean": [
+                8.16028881072998
+            ],
+            "HNRdBACF_sma3nz_stddevNorm": [
+                0.7824571132659912
+            ],
+            "MeanUnvoicedSegmentLength": [
+                0.24923075735569
+            ],
+            "MeanVoicedSegmentLengthSec": [
+                0.22923076152801514
+            ],
+            "StddevUnvoicedSegmentLength": [
+                0.27229681611061096
+            ],
+            "StddevVoicedSegmentLengthSec": [
+                0.2091911882162094
+            ],
+            "VoicedSegmentsPerSec": [
+                2.0
+            ],
+            "alphaRatioUV_sma3nz_amean": [
+                -4.546934127807617
+            ],
+            "alphaRatioV_sma3nz_amean": [
+                -13.232287406921387
+            ],
+            "alphaRatioV_sma3nz_stddevNorm": [
+                -0.6730012893676758
+            ],
+            "equivalentSoundLevel_dBp": [
+                -43.133811950683594
+            ],
+            "hammarbergIndexUV_sma3nz_amean": [
+                13.045735359191895
+            ],
+            "hammarbergIndexV_sma3nz_amean": [
+                23.242483139038086
+            ],
+            "hammarbergIndexV_sma3nz_stddevNorm": [
+                0.3977038562297821
+            ],
+            "jitterLocal_sma3nz_amean": [
+                0.02439620904624462
+            ],
+            "jitterLocal_sma3nz_stddevNorm": [
+                1.6912013292312622
+            ],
+            "logRelF0-H1-A3_sma3nz_amean": [
+                20.256481170654297
+            ],
+            "logRelF0-H1-A3_sma3nz_stddevNorm": [
+                0.5540469288825989
+            ],
+            "logRelF0-H1-H2_sma3nz_amean": [
+                7.9084792137146
+            ],
+            "logRelF0-H1-H2_sma3nz_stddevNorm": [
+                1.3756133317947388
+            ],
+            "loudnessPeaksPerSec": [
+                3.0534353256225586
+            ],
+            "loudness_sma3_amean": [
+                0.20466722548007965
+            ],
+            "loudness_sma3_meanFallingSlope": [
+                2.802318572998047
+            ],
+            "loudness_sma3_meanRisingSlope": [
+                3.6609947681427
+            ],
+            "loudness_sma3_pctlrange0-2": [
+                0.3387540578842163
+            ],
+            "loudness_sma3_percentile20.0": [
+                0.04371423274278641
+            ],
+            "loudness_sma3_percentile50.0": [
+                0.12548311054706573
+            ],
+            "loudness_sma3_percentile80.0": [
+                0.3824682831764221
+            ],
+            "loudness_sma3_stddevFallingSlope": [
+                1.2648887634277344
+            ],
+            "loudness_sma3_stddevNorm": [
+                0.9320411682128906
+            ],
+            "loudness_sma3_stddevRisingSlope": [
+                2.6015703678131104
+            ],
+            "mfcc1V_sma3nz_amean": [
+                29.17847442626953
+            ],
+            "mfcc1V_sma3nz_stddevNorm": [
+                0.40225446224212646
+            ],
+            "mfcc1_sma3_amean": [
+                15.357027053833008
+            ],
+            "mfcc1_sma3_stddevNorm": [
+                1.123348593711853
+            ],
+            "mfcc2V_sma3nz_amean": [
+                -3.9826176166534424
+            ],
+            "mfcc2V_sma3nz_stddevNorm": [
+                -4.406912803649902
+            ],
+            "mfcc2_sma3_amean": [
+                1.061633825302124
+            ],
+            "mfcc2_sma3_stddevNorm": [
+                14.461053848266602
+            ],
+            "mfcc3V_sma3nz_amean": [
+                5.502599239349365
+            ],
+            "mfcc3V_sma3nz_stddevNorm": [
+                3.2198143005371094
+            ],
+            "mfcc3_sma3_amean": [
+                5.262399673461914
+            ],
+            "mfcc3_sma3_stddevNorm": [
+                2.727771520614624
+            ],
+            "mfcc4V_sma3nz_amean": [
+                -6.9459357261657715
+            ],
+            "mfcc4V_sma3nz_stddevNorm": [
+                -2.7785146236419678
+            ],
+            "mfcc4_sma3_amean": [
+                1.2781411409378052
+            ],
+            "mfcc4_sma3_stddevNorm": [
+                13.183853149414062
+            ],
+            "shimmerLocaldB_sma3nz_amean": [
+                1.0902942419052124
+            ],
+            "shimmerLocaldB_sma3nz_stddevNorm": [
+                1.3176473379135132
+            ],
+            "slopeUV0-500_sma3nz_amean": [
+                0.0005849848384968936
+            ],
+            "slopeUV500-1500_sma3nz_amean": [
+                -0.0015221093781292439
+            ],
+            "slopeV0-500_sma3nz_amean": [
+                0.07429853826761246
+            ],
+            "slopeV0-500_sma3nz_stddevNorm": [
+                0.5315006375312805
+            ],
+            "slopeV500-1500_sma3nz_amean": [
+                -0.020370515063405037
+            ],
+            "slopeV500-1500_sma3nz_stddevNorm": [
+                -0.783369243144989
+            ],
+            "spectralFluxUV_sma3nz_amean": [
+                0.019196316599845886
+            ],
+            "spectralFluxV_sma3nz_amean": [
+                0.10814674198627472
+            ],
+            "spectralFluxV_sma3nz_stddevNorm": [
+                0.8524963855743408
+            ],
+            "spectralFlux_sma3_amean": [
+                0.06161755695939064
+            ],
+            "spectralFlux_sma3_stddevNorm": [
+                1.3134032487869263
+            ]
+        }
+    },
+    "0061006006_h_00.wav": {
+        "condiction": "intoxicated",
+        "features": {
+            "F0semitoneFrom27.5Hz_sma3nz_amean": [
+                34.31553649902344
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_meanFallingSlope": [
+                66.2469482421875
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_meanRisingSlope": [
+                72.5268783569336
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_pctlrange0-2": [
+                5.4607696533203125
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_percentile20.0": [
+                32.64289474487305
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_percentile50.0": [
+                34.53770446777344
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_percentile80.0": [
+                38.10366439819336
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_stddevFallingSlope": [
+                21.22840690612793
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_stddevNorm": [
+                0.14189951121807098
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_stddevRisingSlope": [
+                41.90791320800781
+            ],
+            "F1amplitudeLogRelF0_sma3nz_amean": [
+                -135.09320068359375
+            ],
+            "F1amplitudeLogRelF0_sma3nz_stddevNorm": [
+                -0.6603412628173828
+            ],
+            "F1bandwidth_sma3nz_amean": [
+                1377.3455810546875
+            ],
+            "F1bandwidth_sma3nz_stddevNorm": [
+                0.16907651722431183
+            ],
+            "F1frequency_sma3nz_amean": [
+                562.9214477539062
+            ],
+            "F1frequency_sma3nz_stddevNorm": [
+                0.24834252893924713
+            ],
+            "F2amplitudeLogRelF0_sma3nz_amean": [
+                -128.3970489501953
+            ],
+            "F2amplitudeLogRelF0_sma3nz_stddevNorm": [
+                -0.686642587184906
+            ],
+            "F2bandwidth_sma3nz_amean": [
+                1095.2711181640625
+            ],
+            "F2bandwidth_sma3nz_stddevNorm": [
+                0.3365125358104706
+            ],
+            "F2frequency_sma3nz_amean": [
+                1540.669921875
+            ],
+            "F2frequency_sma3nz_stddevNorm": [
+                0.09398281574249268
+            ],
+            "F3amplitudeLogRelF0_sma3nz_amean": [
+                -131.49903869628906
+            ],
+            "F3amplitudeLogRelF0_sma3nz_stddevNorm": [
+                -0.6402075886726379
+            ],
+            "F3bandwidth_sma3nz_amean": [
+                898.8113403320312
+            ],
+            "F3bandwidth_sma3nz_stddevNorm": [
+                0.4136445224285126
+            ],
+            "F3frequency_sma3nz_amean": [
+                2524.322509765625
+            ],
+            "F3frequency_sma3nz_stddevNorm": [
+                0.07920531928539276
+            ],
+            "HNRdBACF_sma3nz_amean": [
+                3.756439447402954
+            ],
+            "HNRdBACF_sma3nz_stddevNorm": [
+                1.822675347328186
+            ],
+            "MeanUnvoicedSegmentLength": [
+                0.2199999988079071
+            ],
+            "MeanVoicedSegmentLengthSec": [
+                0.1525000035762787
+            ],
+            "StddevUnvoicedSegmentLength": [
+                0.21123971045017242
+            ],
+            "StddevVoicedSegmentLengthSec": [
+                0.07870037853717804
+            ],
+            "VoicedSegmentsPerSec": [
+                2.373887300491333
+            ],
+            "alphaRatioUV_sma3nz_amean": [
+                -5.0521697998046875
+            ],
+            "alphaRatioV_sma3nz_amean": [
+                -10.671853065490723
+            ],
+            "alphaRatioV_sma3nz_stddevNorm": [
+                -0.7998196482658386
+            ],
+            "equivalentSoundLevel_dBp": [
+                -42.18447494506836
+            ],
+            "hammarbergIndexUV_sma3nz_amean": [
+                13.277264595031738
+            ],
+            "hammarbergIndexV_sma3nz_amean": [
+                21.329862594604492
+            ],
+            "hammarbergIndexV_sma3nz_stddevNorm": [
+                0.3816104233264923
+            ],
+            "jitterLocal_sma3nz_amean": [
+                0.04661337658762932
+            ],
+            "jitterLocal_sma3nz_stddevNorm": [
+                1.4330196380615234
+            ],
+            "logRelF0-H1-A3_sma3nz_amean": [
+                19.90585708618164
+            ],
+            "logRelF0-H1-A3_sma3nz_stddevNorm": [
+                0.5058544278144836
+            ],
+            "logRelF0-H1-H2_sma3nz_amean": [
+                6.194923400878906
+            ],
+            "logRelF0-H1-H2_sma3nz_stddevNorm": [
+                1.359017014503479
+            ],
+            "loudnessPeaksPerSec": [
+                3.498542547225952
+            ],
+            "loudness_sma3_amean": [
+                0.2313975989818573
+            ],
+            "loudness_sma3_meanFallingSlope": [
+                4.60708475112915
+            ],
+            "loudness_sma3_meanRisingSlope": [
+                3.948503255844116
+            ],
+            "loudness_sma3_pctlrange0-2": [
+                0.3948838710784912
+            ],
+            "loudness_sma3_percentile20.0": [
+                0.0488777682185173
+            ],
+            "loudness_sma3_percentile50.0": [
+                0.11995172500610352
+            ],
+            "loudness_sma3_percentile80.0": [
+                0.4437616467475891
+            ],
+            "loudness_sma3_stddevFallingSlope": [
+                3.440680980682373
+            ],
+            "loudness_sma3_stddevNorm": [
+                1.0225188732147217
+            ],
+            "loudness_sma3_stddevRisingSlope": [
+                1.7879371643066406
+            ],
+            "mfcc1V_sma3nz_amean": [
+                29.47246551513672
+            ],
+            "mfcc1V_sma3nz_stddevNorm": [
+                0.418026864528656
+            ],
+            "mfcc1_sma3_amean": [
+                13.87934684753418
+            ],
+            "mfcc1_sma3_stddevNorm": [
+                1.2061165571212769
+            ],
+            "mfcc2V_sma3nz_amean": [
+                -9.574366569519043
+            ],
+            "mfcc2V_sma3nz_stddevNorm": [
+                -1.789546012878418
+            ],
+            "mfcc2_sma3_amean": [
+                0.32941699028015137
+            ],
+            "mfcc2_sma3_stddevNorm": [
+                51.921390533447266
+            ],
+            "mfcc3V_sma3nz_amean": [
+                -1.957891583442688
+            ],
+            "mfcc3V_sma3nz_stddevNorm": [
+                -6.625213623046875
+            ],
+            "mfcc3_sma3_amean": [
+                3.9388132095336914
+            ],
+            "mfcc3_sma3_stddevNorm": [
+                3.085049867630005
+            ],
+            "mfcc4V_sma3nz_amean": [
+                -1.404052495956421
+            ],
+            "mfcc4V_sma3nz_stddevNorm": [
+                -11.039183616638184
+            ],
+            "mfcc4_sma3_amean": [
+                6.273737907409668
+            ],
+            "mfcc4_sma3_stddevNorm": [
+                2.1137566566467285
+            ],
+            "shimmerLocaldB_sma3nz_amean": [
+                1.8935167789459229
+            ],
+            "shimmerLocaldB_sma3nz_stddevNorm": [
+                0.8549782037734985
+            ],
+            "slopeUV0-500_sma3nz_amean": [
+                -0.005354614928364754
+            ],
+            "slopeUV500-1500_sma3nz_amean": [
+                -0.004200838506221771
+            ],
+            "slopeV0-500_sma3nz_amean": [
+                0.06698468327522278
+            ],
+            "slopeV0-500_sma3nz_stddevNorm": [
+                0.538993239402771
+            ],
+            "slopeV500-1500_sma3nz_amean": [
+                -0.019656170159578323
+            ],
+            "slopeV500-1500_sma3nz_stddevNorm": [
+                -0.8712095022201538
+            ],
+            "spectralFluxUV_sma3nz_amean": [
+                0.0320809967815876
+            ],
+            "spectralFluxV_sma3nz_amean": [
+                0.1935654580593109
+            ],
+            "spectralFluxV_sma3nz_stddevNorm": [
+                0.6456594467163086
+            ],
+            "spectralFlux_sma3_amean": [
+                0.0926583856344223
+            ],
+            "spectralFlux_sma3_stddevNorm": [
+                1.2517361640930176
+            ]
+        }
+    },
+    "0061006007_h_00.wav": {
+        "condiction": "intoxicated",
+        "features": {
+            "F0semitoneFrom27.5Hz_sma3nz_amean": [
+                35.270633697509766
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_meanFallingSlope": [
+                148.08090209960938
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_meanRisingSlope": [
+                408.02471923828125
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_pctlrange0-2": [
+                7.4738616943359375
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_percentile20.0": [
+                32.92280578613281
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_percentile50.0": [
+                36.76777648925781
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_percentile80.0": [
+                40.39666748046875
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_stddevFallingSlope": [
+                151.13882446289062
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_stddevNorm": [
+                0.21982482075691223
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_stddevRisingSlope": [
+                780.320556640625
+            ],
+            "F1amplitudeLogRelF0_sma3nz_amean": [
+                -106.40451049804688
+            ],
+            "F1amplitudeLogRelF0_sma3nz_stddevNorm": [
+                -0.8703780770301819
+            ],
+            "F1bandwidth_sma3nz_amean": [
+                1324.1966552734375
+            ],
+            "F1bandwidth_sma3nz_stddevNorm": [
+                0.25958433747291565
+            ],
+            "F1frequency_sma3nz_amean": [
+                635.5267333984375
+            ],
+            "F1frequency_sma3nz_stddevNorm": [
+                0.37171444296836853
+            ],
+            "F2amplitudeLogRelF0_sma3nz_amean": [
+                -104.01325988769531
+            ],
+            "F2amplitudeLogRelF0_sma3nz_stddevNorm": [
+                -0.8260955214500427
+            ],
+            "F2bandwidth_sma3nz_amean": [
+                1063.452392578125
+            ],
+            "F2bandwidth_sma3nz_stddevNorm": [
+                0.44137683510780334
+            ],
+            "F2frequency_sma3nz_amean": [
+                1643.196533203125
+            ],
+            "F2frequency_sma3nz_stddevNorm": [
+                0.1588836908340454
+            ],
+            "F3amplitudeLogRelF0_sma3nz_amean": [
+                -105.68633270263672
+            ],
+            "F3amplitudeLogRelF0_sma3nz_stddevNorm": [
+                -0.795250415802002
+            ],
+            "F3bandwidth_sma3nz_amean": [
+                939.460693359375
+            ],
+            "F3bandwidth_sma3nz_stddevNorm": [
+                0.5047197937965393
+            ],
+            "F3frequency_sma3nz_amean": [
+                2648.580322265625
+            ],
+            "F3frequency_sma3nz_stddevNorm": [
+                0.12804201245307922
+            ],
+            "HNRdBACF_sma3nz_amean": [
+                6.1370930671691895
+            ],
+            "HNRdBACF_sma3nz_stddevNorm": [
+                1.0401724576950073
+            ],
+            "MeanUnvoicedSegmentLength": [
+                0.1354166716337204
+            ],
+            "MeanVoicedSegmentLengthSec": [
+                0.16608695685863495
+            ],
+            "StddevUnvoicedSegmentLength": [
+                0.130543053150177
+            ],
+            "StddevVoicedSegmentLengthSec": [
+                0.09924668818712234
+            ],
+            "VoicedSegmentsPerSec": [
+                3.0503978729248047
+            ],
+            "alphaRatioUV_sma3nz_amean": [
+                -5.182111740112305
+            ],
+            "alphaRatioV_sma3nz_amean": [
+                -13.165253639221191
+            ],
+            "alphaRatioV_sma3nz_stddevNorm": [
+                -0.6772614121437073
+            ],
+            "equivalentSoundLevel_dBp": [
+                -38.771385192871094
+            ],
+            "hammarbergIndexUV_sma3nz_amean": [
+                13.106329917907715
+            ],
+            "hammarbergIndexV_sma3nz_amean": [
+                22.27935218811035
+            ],
+            "hammarbergIndexV_sma3nz_stddevNorm": [
+                0.4736059308052063
+            ],
+            "jitterLocal_sma3nz_amean": [
+                0.04185640439391136
+            ],
+            "jitterLocal_sma3nz_stddevNorm": [
+                1.8605496883392334
+            ],
+            "logRelF0-H1-A3_sma3nz_amean": [
+                20.389490127563477
+            ],
+            "logRelF0-H1-A3_sma3nz_stddevNorm": [
+                0.911732017993927
+            ],
+            "logRelF0-H1-H2_sma3nz_amean": [
+                7.841411590576172
+            ],
+            "logRelF0-H1-H2_sma3nz_stddevNorm": [
+                2.1755924224853516
+            ],
+            "loudnessPeaksPerSec": [
+                4.216073989868164
+            ],
+            "loudness_sma3_amean": [
+                0.27245453000068665
+            ],
+            "loudness_sma3_meanFallingSlope": [
+                4.9466681480407715
+            ],
+            "loudness_sma3_meanRisingSlope": [
+                4.5736165046691895
+            ],
+            "loudness_sma3_pctlrange0-2": [
+                0.3863016366958618
+            ],
+            "loudness_sma3_percentile20.0": [
+                0.07092829048633575
+            ],
+            "loudness_sma3_percentile50.0": [
+                0.19404055178165436
+            ],
+            "loudness_sma3_percentile80.0": [
+                0.4572299122810364
+            ],
+            "loudness_sma3_stddevFallingSlope": [
+                3.0308260917663574
+            ],
+            "loudness_sma3_stddevNorm": [
+                0.908076286315918
+            ],
+            "loudness_sma3_stddevRisingSlope": [
+                1.9709618091583252
+            ],
+            "mfcc1V_sma3nz_amean": [
+                25.055871963500977
+            ],
+            "mfcc1V_sma3nz_stddevNorm": [
+                0.5818603038787842
+            ],
+            "mfcc1_sma3_amean": [
+                15.223087310791016
+            ],
+            "mfcc1_sma3_stddevNorm": [
+                1.1625733375549316
+            ],
+            "mfcc2V_sma3nz_amean": [
+                -0.4594365358352661
+            ],
+            "mfcc2V_sma3nz_stddevNorm": [
+                -33.155887603759766
+            ],
+            "mfcc2_sma3_amean": [
+                3.463803768157959
+            ],
+            "mfcc2_sma3_stddevNorm": [
+                4.525598526000977
+            ],
+            "mfcc3V_sma3nz_amean": [
+                2.251269578933716
+            ],
+            "mfcc3V_sma3nz_stddevNorm": [
+                7.99409818649292
+            ],
+            "mfcc3_sma3_amean": [
+                5.537140369415283
+            ],
+            "mfcc3_sma3_stddevNorm": [
+                2.7407596111297607
+            ],
+            "mfcc4V_sma3nz_amean": [
+                -6.343148708343506
+            ],
+            "mfcc4V_sma3nz_stddevNorm": [
+                -2.850618600845337
+            ],
+            "mfcc4_sma3_amean": [
+                0.027042660862207413
+            ],
+            "mfcc4_sma3_stddevNorm": [
+                622.759765625
+            ],
+            "shimmerLocaldB_sma3nz_amean": [
+                1.2059906721115112
+            ],
+            "shimmerLocaldB_sma3nz_stddevNorm": [
+                0.9132775664329529
+            ],
+            "slopeUV0-500_sma3nz_amean": [
+                -0.0006089747184887528
+            ],
+            "slopeUV500-1500_sma3nz_amean": [
+                -0.0057342443615198135
+            ],
+            "slopeV0-500_sma3nz_amean": [
+                0.06804085522890091
+            ],
+            "slopeV0-500_sma3nz_stddevNorm": [
+                0.7884036302566528
+            ],
+            "slopeV500-1500_sma3nz_amean": [
+                -0.02175147645175457
+            ],
+            "slopeV500-1500_sma3nz_stddevNorm": [
+                -0.667032778263092
+            ],
+            "spectralFluxUV_sma3nz_amean": [
+                0.0423450693488121
+            ],
+            "spectralFluxV_sma3nz_amean": [
+                0.19831030070781708
+            ],
+            "spectralFluxV_sma3nz_stddevNorm": [
+                1.074612021446228
+            ],
+            "spectralFlux_sma3_amean": [
+                0.12534835934638977
+            ],
+            "spectralFlux_sma3_stddevNorm": [
+                1.4512592554092407
+            ]
+        }
+    },
+    "0952080011_h_00.wav": {
+        "condiction": "sober",
+        "features": {
+            "F0semitoneFrom27.5Hz_sma3nz_amean": [
+                23.462617874145508
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_meanFallingSlope": [
+                114.52582550048828
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_meanRisingSlope": [
+                166.47515869140625
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_pctlrange0-2": [
+                2.8223800659179688
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_percentile20.0": [
+                22.711076736450195
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_percentile50.0": [
+                24.010826110839844
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_percentile80.0": [
+                25.533456802368164
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_stddevFallingSlope": [
+                107.08464813232422
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_stddevNorm": [
+                0.17420361936092377
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_stddevRisingSlope": [
+                136.63316345214844
+            ],
+            "F1amplitudeLogRelF0_sma3nz_amean": [
+                -126.47478485107422
+            ],
+            "F1amplitudeLogRelF0_sma3nz_stddevNorm": [
+                -0.7273458242416382
+            ],
+            "F1bandwidth_sma3nz_amean": [
+                1197.2078857421875
+            ],
+            "F1bandwidth_sma3nz_stddevNorm": [
+                0.18381090462207794
+            ],
+            "F1frequency_sma3nz_amean": [
+                436.4385681152344
+            ],
+            "F1frequency_sma3nz_stddevNorm": [
+                0.27557817101478577
+            ],
+            "F2amplitudeLogRelF0_sma3nz_amean": [
+                -133.77960205078125
+            ],
+            "F2amplitudeLogRelF0_sma3nz_stddevNorm": [
+                -0.6147176623344421
+            ],
+            "F2bandwidth_sma3nz_amean": [
+                856.7828979492188
+            ],
+            "F2bandwidth_sma3nz_stddevNorm": [
+                0.32472893595695496
+            ],
+            "F2frequency_sma3nz_amean": [
+                1500.7611083984375
+            ],
+            "F2frequency_sma3nz_stddevNorm": [
+                0.13077227771282196
+            ],
+            "F3amplitudeLogRelF0_sma3nz_amean": [
+                -135.14210510253906
+            ],
+            "F3amplitudeLogRelF0_sma3nz_stddevNorm": [
+                -0.5958214402198792
+            ],
+            "F3bandwidth_sma3nz_amean": [
+                941.2955932617188
+            ],
+            "F3bandwidth_sma3nz_stddevNorm": [
+                0.4810585379600525
+            ],
+            "F3frequency_sma3nz_amean": [
+                2464.816650390625
+            ],
+            "F3frequency_sma3nz_stddevNorm": [
+                0.10708434134721756
+            ],
+            "HNRdBACF_sma3nz_amean": [
+                3.9674670696258545
+            ],
+            "HNRdBACF_sma3nz_stddevNorm": [
+                1.1663726568222046
+            ],
+            "MeanUnvoicedSegmentLength": [
+                0.44285711646080017
+            ],
+            "MeanVoicedSegmentLengthSec": [
+                0.2449999898672104
+            ],
+            "StddevUnvoicedSegmentLength": [
+                0.5074224472045898
+            ],
+            "StddevVoicedSegmentLengthSec": [
+                0.11191514879465103
+            ],
+            "VoicedSegmentsPerSec": [
+                1.523809552192688
+            ],
+            "alphaRatioUV_sma3nz_amean": [
+                -6.964443206787109
+            ],
+            "alphaRatioV_sma3nz_amean": [
+                -21.376022338867188
+            ],
+            "alphaRatioV_sma3nz_stddevNorm": [
+                -0.34151631593704224
+            ],
+            "equivalentSoundLevel_dBp": [
+                -42.934288024902344
+            ],
+            "hammarbergIndexUV_sma3nz_amean": [
+                15.728928565979004
+            ],
+            "hammarbergIndexV_sma3nz_amean": [
+                29.07227897644043
+            ],
+            "hammarbergIndexV_sma3nz_stddevNorm": [
+                0.25204071402549744
+            ],
+            "jitterLocal_sma3nz_amean": [
+                0.07301649451255798
+            ],
+            "jitterLocal_sma3nz_stddevNorm": [
+                2.1053104400634766
+            ],
+            "logRelF0-H1-A3_sma3nz_amean": [
+                29.620893478393555
+            ],
+            "logRelF0-H1-A3_sma3nz_stddevNorm": [
+                0.4139212369918823
+            ],
+            "logRelF0-H1-H2_sma3nz_amean": [
+                3.3930888175964355
+            ],
+            "logRelF0-H1-H2_sma3nz_stddevNorm": [
+                3.09612774848938
+            ],
+            "loudnessPeaksPerSec": [
+                3.207547426223755
+            ],
+            "loudness_sma3_amean": [
+                0.14207161962985992
+            ],
+            "loudness_sma3_meanFallingSlope": [
+                2.4241180419921875
+            ],
+            "loudness_sma3_meanRisingSlope": [
+                3.3087122440338135
+            ],
+            "loudness_sma3_pctlrange0-2": [
+                0.2579035758972168
+            ],
+            "loudness_sma3_percentile20.0": [
+                0.023759793490171432
+            ],
+            "loudness_sma3_percentile50.0": [
+                0.05983642861247063
+            ],
+            "loudness_sma3_percentile80.0": [
+                0.28166335821151733
+            ],
+            "loudness_sma3_stddevFallingSlope": [
+                1.283470869064331
+            ],
+            "loudness_sma3_stddevNorm": [
+                1.017431378364563
+            ],
+            "loudness_sma3_stddevRisingSlope": [
+                2.4480419158935547
+            ],
+            "mfcc1V_sma3nz_amean": [
+                33.66788101196289
+            ],
+            "mfcc1V_sma3nz_stddevNorm": [
+                0.2809978425502777
+            ],
+            "mfcc1_sma3_amean": [
+                17.15899658203125
+            ],
+            "mfcc1_sma3_stddevNorm": [
+                0.9356984496116638
+            ],
+            "mfcc2V_sma3nz_amean": [
+                16.350664138793945
+            ],
+            "mfcc2V_sma3nz_stddevNorm": [
+                0.6215913891792297
+            ],
+            "mfcc2_sma3_amean": [
+                11.795239448547363
+            ],
+            "mfcc2_sma3_stddevNorm": [
+                0.8053758144378662
+            ],
+            "mfcc3V_sma3nz_amean": [
+                21.790374755859375
+            ],
+            "mfcc3V_sma3nz_stddevNorm": [
+                0.8846415877342224
+            ],
+            "mfcc3_sma3_amean": [
+                11.155896186828613
+            ],
+            "mfcc3_sma3_stddevNorm": [
+                1.464118242263794
+            ],
+            "mfcc4V_sma3nz_amean": [
+                8.928130149841309
+            ],
+            "mfcc4V_sma3nz_stddevNorm": [
+                1.4241552352905273
+            ],
+            "mfcc4_sma3_amean": [
+                8.13961410522461
+            ],
+            "mfcc4_sma3_stddevNorm": [
+                1.1099514961242676
+            ],
+            "shimmerLocaldB_sma3nz_amean": [
+                1.4144067764282227
+            ],
+            "shimmerLocaldB_sma3nz_stddevNorm": [
+                0.8574314117431641
+            ],
+            "slopeUV0-500_sma3nz_amean": [
+                0.004685165826231241
+            ],
+            "slopeUV500-1500_sma3nz_amean": [
+                0.0006874591344967484
+            ],
+            "slopeV0-500_sma3nz_amean": [
+                0.033185187727212906
+            ],
+            "slopeV0-500_sma3nz_stddevNorm": [
+                1.0954642295837402
+            ],
+            "slopeV500-1500_sma3nz_amean": [
+                -0.02556869201362133
+            ],
+            "slopeV500-1500_sma3nz_stddevNorm": [
+                -0.4647268056869507
+            ],
+            "spectralFluxUV_sma3nz_amean": [
+                0.02196011133491993
+            ],
+            "spectralFluxV_sma3nz_amean": [
+                0.09894099831581116
+            ],
+            "spectralFluxV_sma3nz_stddevNorm": [
+                0.5788155794143677
+            ],
+            "spectralFlux_sma3_amean": [
+                0.05151701346039772
+            ],
+            "spectralFlux_sma3_stddevNorm": [
+                1.306815266609192
+            ]
+        }
+    },
+    "0952080012_h_00.wav": {
+        "condiction": "sober",
+        "features": {
+            "F0semitoneFrom27.5Hz_sma3nz_amean": [
+                24.877769470214844
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_meanFallingSlope": [
+                107.79798126220703
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_meanRisingSlope": [
+                318.49346923828125
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_pctlrange0-2": [
+                3.773345947265625
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_percentile20.0": [
+                23.193004608154297
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_percentile50.0": [
+                24.87293243408203
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_percentile80.0": [
+                26.966350555419922
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_stddevFallingSlope": [
+                126.71449279785156
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_stddevNorm": [
+                0.10961644351482391
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_stddevRisingSlope": [
+                451.4245910644531
+            ],
+            "F1amplitudeLogRelF0_sma3nz_amean": [
+                -99.91519927978516
+            ],
+            "F1amplitudeLogRelF0_sma3nz_stddevNorm": [
+                -0.9081349968910217
+            ],
+            "F1bandwidth_sma3nz_amean": [
+                1346.1295166015625
+            ],
+            "F1bandwidth_sma3nz_stddevNorm": [
+                0.15536873042583466
+            ],
+            "F1frequency_sma3nz_amean": [
+                521.16943359375
+            ],
+            "F1frequency_sma3nz_stddevNorm": [
+                0.3327299952507019
+            ],
+            "F2amplitudeLogRelF0_sma3nz_amean": [
+                -108.40437316894531
+            ],
+            "F2amplitudeLogRelF0_sma3nz_stddevNorm": [
+                -0.763563334941864
+            ],
+            "F2bandwidth_sma3nz_amean": [
+                1127.3621826171875
+            ],
+            "F2bandwidth_sma3nz_stddevNorm": [
+                0.35239729285240173
+            ],
+            "F2frequency_sma3nz_amean": [
+                1504.8687744140625
+            ],
+            "F2frequency_sma3nz_stddevNorm": [
+                0.22176706790924072
+            ],
+            "F3amplitudeLogRelF0_sma3nz_amean": [
+                -113.47960662841797
+            ],
+            "F3amplitudeLogRelF0_sma3nz_stddevNorm": [
+                -0.6873809695243835
+            ],
+            "F3bandwidth_sma3nz_amean": [
+                927.2280883789062
+            ],
+            "F3bandwidth_sma3nz_stddevNorm": [
+                0.3525332808494568
+            ],
+            "F3frequency_sma3nz_amean": [
+                2582.32080078125
+            ],
+            "F3frequency_sma3nz_stddevNorm": [
+                0.15765950083732605
+            ],
+            "HNRdBACF_sma3nz_amean": [
+                4.785768985748291
+            ],
+            "HNRdBACF_sma3nz_stddevNorm": [
+                0.7822980284690857
+            ],
+            "MeanUnvoicedSegmentLength": [
+                0.2507692277431488
+            ],
+            "MeanVoicedSegmentLengthSec": [
+                0.2778571546077728
+            ],
+            "StddevUnvoicedSegmentLength": [
+                0.26010239124298096
+            ],
+            "StddevVoicedSegmentLengthSec": [
+                0.2050149291753769
+            ],
+            "VoicedSegmentsPerSec": [
+                1.8766756057739258
+            ],
+            "alphaRatioUV_sma3nz_amean": [
+                -7.475103855133057
+            ],
+            "alphaRatioV_sma3nz_amean": [
+                -24.352537155151367
+            ],
+            "alphaRatioV_sma3nz_stddevNorm": [
+                -0.3426852822303772
+            ],
+            "equivalentSoundLevel_dBp": [
+                -44.39516830444336
+            ],
+            "hammarbergIndexUV_sma3nz_amean": [
+                16.544464111328125
+            ],
+            "hammarbergIndexV_sma3nz_amean": [
+                33.120201110839844
+            ],
+            "hammarbergIndexV_sma3nz_stddevNorm": [
+                0.21123942732810974
+            ],
+            "jitterLocal_sma3nz_amean": [
+                0.037122033536434174
+            ],
+            "jitterLocal_sma3nz_stddevNorm": [
+                1.6451148986816406
+            ],
+            "logRelF0-H1-A3_sma3nz_amean": [
+                33.50904083251953
+            ],
+            "logRelF0-H1-A3_sma3nz_stddevNorm": [
+                0.27723079919815063
+            ],
+            "logRelF0-H1-H2_sma3nz_amean": [
+                4.7809624671936035
+            ],
+            "logRelF0-H1-H2_sma3nz_stddevNorm": [
+                2.149960517883301
+            ],
+            "loudnessPeaksPerSec": [
+                3.1957390308380127
+            ],
+            "loudness_sma3_amean": [
+                0.15212774276733398
+            ],
+            "loudness_sma3_meanFallingSlope": [
+                2.884418249130249
+            ],
+            "loudness_sma3_meanRisingSlope": [
+                3.130830764770508
+            ],
+            "loudness_sma3_pctlrange0-2": [
+                0.21548022329807281
+            ],
+            "loudness_sma3_percentile20.0": [
+                0.039710383862257004
+            ],
+            "loudness_sma3_percentile50.0": [
+                0.11800269037485123
+            ],
+            "loudness_sma3_percentile80.0": [
+                0.2551906108856201
+            ],
+            "loudness_sma3_stddevFallingSlope": [
+                1.614782452583313
+            ],
+            "loudness_sma3_stddevNorm": [
+                0.8042532801628113
+            ],
+            "loudness_sma3_stddevRisingSlope": [
+                2.759000301361084
+            ],
+            "mfcc1V_sma3nz_amean": [
+                39.66062545776367
+            ],
+            "mfcc1V_sma3nz_stddevNorm": [
+                0.2617466151714325
+            ],
+            "mfcc1_sma3_amean": [
+                26.64997673034668
+            ],
+            "mfcc1_sma3_stddevNorm": [
+                0.649429976940155
+            ],
+            "mfcc2V_sma3nz_amean": [
+                19.14555549621582
+            ],
+            "mfcc2V_sma3nz_stddevNorm": [
+                0.6112363934516907
+            ],
+            "mfcc2_sma3_amean": [
+                12.991958618164062
+            ],
+            "mfcc2_sma3_stddevNorm": [
+                1.005811333656311
+            ],
+            "mfcc3V_sma3nz_amean": [
+                14.103326797485352
+            ],
+            "mfcc3V_sma3nz_stddevNorm": [
+                0.9776925444602966
+            ],
+            "mfcc3_sma3_amean": [
+                9.454338073730469
+            ],
+            "mfcc3_sma3_stddevNorm": [
+                1.4232065677642822
+            ],
+            "mfcc4V_sma3nz_amean": [
+                1.4667866230010986
+            ],
+            "mfcc4V_sma3nz_stddevNorm": [
+                12.648533821105957
+            ],
+            "mfcc4_sma3_amean": [
+                3.1974873542785645
+            ],
+            "mfcc4_sma3_stddevNorm": [
+                4.599669456481934
+            ],
+            "shimmerLocaldB_sma3nz_amean": [
+                1.270862340927124
+            ],
+            "shimmerLocaldB_sma3nz_stddevNorm": [
+                0.9253514409065247
+            ],
+            "slopeUV0-500_sma3nz_amean": [
+                0.00843444187194109
+            ],
+            "slopeUV500-1500_sma3nz_amean": [
+                -0.0023454169277101755
+            ],
+            "slopeV0-500_sma3nz_amean": [
+                0.03223986178636551
+            ],
+            "slopeV0-500_sma3nz_stddevNorm": [
+                0.9357335567474365
+            ],
+            "slopeV500-1500_sma3nz_amean": [
+                -0.030378729104995728
+            ],
+            "slopeV500-1500_sma3nz_stddevNorm": [
+                -0.5545106530189514
+            ],
+            "spectralFluxUV_sma3nz_amean": [
+                0.02436300925910473
+            ],
+            "spectralFluxV_sma3nz_amean": [
+                0.08578742295503616
+            ],
+            "spectralFluxV_sma3nz_stddevNorm": [
+                0.865439772605896
+            ],
+            "spectralFlux_sma3_amean": [
+                0.05702834203839302
+            ],
+            "spectralFlux_sma3_stddevNorm": [
+                1.1655983924865723
+            ]
+        }
+    },
+    "0952080013_h_00.wav": {
+        "condiction": "sober",
+        "features": {
+            "F0semitoneFrom27.5Hz_sma3nz_amean": [
+                22.85592269897461
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_meanFallingSlope": [
+                136.48397827148438
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_meanRisingSlope": [
+                54.964942932128906
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_pctlrange0-2": [
+                5.753227233886719
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_percentile20.0": [
+                19.914207458496094
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_percentile50.0": [
+                24.21519660949707
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_percentile80.0": [
+                25.667434692382812
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_stddevFallingSlope": [
+                111.1161880493164
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_stddevNorm": [
+                0.14746171236038208
+            ],
+            "F0semitoneFrom27.5Hz_sma3nz_stddevRisingSlope": [
+                42.878047943115234
+            ],
+            "F1amplitudeLogRelF0_sma3nz_amean": [
+                -161.96983337402344
+            ],
+            "F1amplitudeLogRelF0_sma3nz_stddevNorm": [
+                -0.4571561813354492
+            ],
+            "F1bandwidth_sma3nz_amean": [
+                1158.8131103515625
+            ],
+            "F1bandwidth_sma3nz_stddevNorm": [
+                0.15216201543807983
+            ],
+            "F1frequency_sma3nz_amean": [
+                521.1596069335938
+            ],
+            "F1frequency_sma3nz_stddevNorm": [
+                0.3473159372806549
+            ],
+            "F2amplitudeLogRelF0_sma3nz_amean": [
+                -163.7891387939453
+            ],
+            "F2amplitudeLogRelF0_sma3nz_stddevNorm": [
+                -0.4259222149848938
+            ],
+            "F2bandwidth_sma3nz_amean": [
+                907.9044799804688
+            ],
+            "F2bandwidth_sma3nz_stddevNorm": [
+                0.22414204478263855
+            ],
+            "F2frequency_sma3nz_amean": [
+                1491.4366455078125
+            ],
+            "F2frequency_sma3nz_stddevNorm": [
+                0.1658851057291031
+            ],
+            "F3amplitudeLogRelF0_sma3nz_amean": [
+                -166.05796813964844
+            ],
+            "F3amplitudeLogRelF0_sma3nz_stddevNorm": [
+                -0.39344078302383423
+            ],
+            "F3bandwidth_sma3nz_amean": [
+                752.6461181640625
+            ],
+            "F3bandwidth_sma3nz_stddevNorm": [
+                0.2949214279651642
+            ],
+            "F3frequency_sma3nz_amean": [
+                2547.875732421875
+            ],
+            "F3frequency_sma3nz_stddevNorm": [
+                0.12281191349029541
+            ],
+            "HNRdBACF_sma3nz_amean": [
+                0.6749711632728577
+            ],
+            "HNRdBACF_sma3nz_stddevNorm": [
+                6.609232425689697
+            ],
+            "MeanUnvoicedSegmentLength": [
+                0.35999998450279236
+            ],
+            "MeanVoicedSegmentLengthSec": [
+                0.09624999761581421
+            ],
+            "StddevUnvoicedSegmentLength": [
+                0.41427311301231384
+            ],
+            "StddevVoicedSegmentLengthSec": [
+                0.03672107681632042
+            ],
+            "VoicedSegmentsPerSec": [
+                1.913875699043274
+            ],
+            "alphaRatioUV_sma3nz_amean": [
+                -3.7811174392700195
+            ],
+            "alphaRatioV_sma3nz_amean": [
+                -15.378268241882324
+            ],
+            "alphaRatioV_sma3nz_stddevNorm": [
+                -0.5393658876419067
+            ],
+            "equivalentSoundLevel_dBp": [
+                -48.601383209228516
+            ],
+            "hammarbergIndexUV_sma3nz_amean": [
+                11.45670223236084
+            ],
+            "hammarbergIndexV_sma3nz_amean": [
+                26.119789123535156
+            ],
+            "hammarbergIndexV_sma3nz_stddevNorm": [
+                0.3419627249240875
+            ],
+            "jitterLocal_sma3nz_amean": [
+                0.03827083855867386
+            ],
+            "jitterLocal_sma3nz_stddevNorm": [
+                0.6878613233566284
+            ],
+            "logRelF0-H1-A3_sma3nz_amean": [
+                21.71895980834961
+            ],
+            "logRelF0-H1-A3_sma3nz_stddevNorm": [
+                1.3768963813781738
+            ],
+            "logRelF0-H1-H2_sma3nz_amean": [
+                0.3297763764858246
+            ],
+            "logRelF0-H1-H2_sma3nz_stddevNorm": [
+                101.4039306640625
+            ],
+            "loudnessPeaksPerSec": [
+                3.5460991859436035
+            ],
+            "loudness_sma3_amean": [
+                0.12363628298044205
+            ],
+            "loudness_sma3_meanFallingSlope": [
+                2.6566739082336426
+            ],
+            "loudness_sma3_meanRisingSlope": [
+                2.6769447326660156
+            ],
+            "loudness_sma3_pctlrange0-2": [
+                0.17943240702152252
+            ],
+            "loudness_sma3_percentile20.0": [
+                0.03056616708636284
+            ],
+            "loudness_sma3_percentile50.0": [
+                0.08869367837905884
+            ],
+            "loudness_sma3_percentile80.0": [
+                0.20999857783317566
+            ],
+            "loudness_sma3_stddevFallingSlope": [
+                1.8119417428970337
+            ],
+            "loudness_sma3_stddevNorm": [
+                0.8735531568527222
+            ],
+            "loudness_sma3_stddevRisingSlope": [
+                1.9431266784667969
+            ],
+            "mfcc1V_sma3nz_amean": [
+                32.60978698730469
+            ],
+            "mfcc1V_sma3nz_stddevNorm": [
+                0.43593135476112366
+            ],
+            "mfcc1_sma3_amean": [
+                9.014097213745117
+            ],
+            "mfcc1_sma3_stddevNorm": [
+                1.7522815465927124
+            ],
+            "mfcc2V_sma3nz_amean": [
+                8.76757526397705
+            ],
+            "mfcc2V_sma3nz_stddevNorm": [
+                1.296473503112793
+            ],
+            "mfcc2_sma3_amean": [
+                7.610803127288818
+            ],
+            "mfcc2_sma3_stddevNorm": [
+                1.2792333364486694
+            ],
+            "mfcc3V_sma3nz_amean": [
+                6.396505355834961
+            ],
+            "mfcc3V_sma3nz_stddevNorm": [
+                2.193641185760498
+            ],
+            "mfcc3_sma3_amean": [
+                4.401697158813477
+            ],
+            "mfcc3_sma3_stddevNorm": [
+                2.14577579498291
+            ],
+            "mfcc4V_sma3nz_amean": [
+                3.3938183784484863
+            ],
+            "mfcc4V_sma3nz_stddevNorm": [
+                2.831620931625366
+            ],
+            "mfcc4_sma3_amean": [
+                5.188061714172363
+            ],
+            "mfcc4_sma3_stddevNorm": [
+                1.3082655668258667
+            ],
+            "shimmerLocaldB_sma3nz_amean": [
+                1.7681328058242798
+            ],
+            "shimmerLocaldB_sma3nz_stddevNorm": [
+                0.5809023976325989
+            ],
+            "slopeUV0-500_sma3nz_amean": [
+                0.011688224971294403
+            ],
+            "slopeUV500-1500_sma3nz_amean": [
+                0.0009188024559989572
+            ],
+            "slopeV0-500_sma3nz_amean": [
+                0.02967137284576893
+            ],
+            "slopeV0-500_sma3nz_stddevNorm": [
+                0.8370309472084045
+            ],
+            "slopeV500-1500_sma3nz_amean": [
+                -0.01687212474644184
+            ],
+            "slopeV500-1500_sma3nz_stddevNorm": [
+                -0.6772850751876831
+            ],
+            "spectralFluxUV_sma3nz_amean": [
+                0.019572049379348755
+            ],
+            "spectralFluxV_sma3nz_amean": [
+                0.1156124547123909
+            ],
+            "spectralFluxV_sma3nz_stddevNorm": [
+                0.6847901344299316
+            ],
+            "spectralFlux_sma3_amean": [
+                0.038688577711582184
+            ],
+            "spectralFlux_sma3_stddevNorm": [
+                1.508255958557129
+            ]
+        }
+    }
+}
