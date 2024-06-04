@@ -18,7 +18,6 @@ def extract_files(source_dir, regex_pattern_a, regex_pattern_na, destination_dir
                            exist_ok=True)
     sober_audios_save_path = destination_dir / category_name_na    
 
-
     for sub_dir in source_dir.glob("**/"):
         # Check if the directory matches the regex pattern
         if sub_dir.is_dir() and re.match(regex_pattern_a, sub_dir.name):  
