@@ -11,13 +11,13 @@ FUNCTION_MAP = {"binary_classfication": data_setup.load_data_binary
                 } # add functions in data_setup.
 #parser.add_argument("command", choices=FUNCTION_MAP.keys())
 
-parser.add_argument("--num_epochs", default=20, type=int, 
+parser.add_argument("--num_epochs", default=20, type=int, # 30-50
                     help="the number of epochs to train for")
-parser.add_argument("--batch_size", default=32, type=int,
+parser.add_argument("--batch_size", default=32, type=int, # also 32
                     help="number of samples per batch")
-parser.add_argument("--hidden_units", default=100, type=int,
+parser.add_argument("--hidden_units", default=100, type=int, # 16
                     help="number of hidden units in hidden layers")
-parser.add_argument("--learning_rate", default=0.001, type=float,
+parser.add_argument("--learning_rate", default=0.001, type=float, # 0.0001
                     help="learning rate to use for model")
 parser.add_argument("--train_json", type=str, default="/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_train.json")
 parser.add_argument("--test_json", type=str, default="/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_valid.json",
