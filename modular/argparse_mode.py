@@ -12,14 +12,13 @@ FUNCTION_MAP = {"binary_classfication": data_setup.load_data_binary
                 } # add functions in data_setup.
 #parser.add_argument("command", choices=FUNCTION_MAP.keys())
 
-# The best hyperparams so far are commented
-parser.add_argument("--num_epochs", default=20, type=int, # 30-50
+parser.add_argument("--num_epochs", default=30, type=int, 
                     help="the number of epochs to train for")
-parser.add_argument("--batch_size", default=32, type=int, # also 32
+parser.add_argument("--batch_size", default=32, type=int,
                     help="number of samples per batch")
-parser.add_argument("--hidden_units", default=100, type=int, # 16
+parser.add_argument("--hidden_units", default=100, type=int,
                     help="number of hidden units in hidden layers")
-parser.add_argument("--learning_rate", default=0.001, type=float, # 0.0001
+parser.add_argument("--learning_rate", default=0.0001, type=float,
                     help="learning rate to use for model")
 parser.add_argument("--train_json", type=str, default="/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_train.json")
 parser.add_argument("--test_json", type=str, default="/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_valid.json",
@@ -65,14 +64,8 @@ model = model_builder.SimpleNN(input_size=88,
                                 hidden_units=HIDDEN_UNITS,
                                 output_size=1).to(device)
 
-#model = model_builder.ImprovedNN(input_size=88,
-#                                hidden_units=HIDDEN_UNITS,
-#                                output_size=3).to(device)
-
-
 # Set loss and optimizer
 loss_fn = torch.nn.BCELoss()
-loss_fn_multi = torch.nn.CrossEntropyLoss() # loss function for multiclass
 optimizer = torch.optim.Adam(model.parameters(), 
                              lr=LEARNING_RATE)
 
@@ -87,6 +80,9 @@ engine.train(model=model,
              epochs=NUM_EPOCHS,
              device=device,
              writer=writer)
+
+# Confusion matrix
+
 
 # Save the model with utils.py
 save_model(model=model,

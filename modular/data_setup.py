@@ -34,33 +34,6 @@ def load_data_binary(targ_json):
     #print(f"class_1: {class_1/len(labels)}")
     return features, labels
 
-def load_data_multi(targ_json):
-    with open(targ_json, 'r') as f:
-         data = json.load(f)
-    features = []
-    labels = [] 
-    baks = []
-    for file_name, content in data.items():
-        bak = float(content['bak'])
-        baks.append(bak)
-        if bak < 0.0004:
-            label = 0
-        elif 0.0004 <= bak < 0.0009:
-            label = 1
-        elif 0.0009 < bak:
-            label = 2
-        else:
-            # Handle case if bak is out of the specified range
-            continue
-
-        labels.append(label)
-        sub_features = []
-        
-        for key, value in content.get('features', {}).items():
-            sub_features.extend(value)
-        features.append(sub_features)
-    return features, labels
-
 
 class CustomDatasetALC(Dataset):
     """ load_data is a function to determine what kinds of features and labels we want to
@@ -120,9 +93,7 @@ def create_dataloaders(
     )
     return train_dataloader, test_dataloader
 
-#load_data_binary("/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_train_30_withBak.json")
-
-
+#load_data_binary("/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_train_30_withBak.json"
 
 
 

@@ -55,6 +55,8 @@ class MulticlassNN(nn.Module):
         x = self.classifier(x)
         return x
      
+
+
 class ImprovedNN(nn.Module):
     def __init__(self, input_size, hidden_units, output_size):
         super(ImprovedNN, self).__init__()
@@ -75,6 +77,7 @@ class ImprovedNN(nn.Module):
         
         self.fc4 = nn.Linear(hidden_units, output_size)
         self.sigmoid = nn.Sigmoid()
+        print(f"instanciate the model with {sum(p.numel() for p in self.parameters() if p.requires_grad)} params")
 
     def forward(self, x):
         out = self.fc1(x)

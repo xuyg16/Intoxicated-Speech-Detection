@@ -1,4 +1,7 @@
 # ignore ALL .log files
 *.log
 *.wav
-/pycache/*
+/__pycache__/*
+*.ipynb
+*.pycache
+*.json
