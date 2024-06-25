@@ -64,6 +64,11 @@ model = model_builder.SimpleNN(input_size=88,
                                 hidden_units=HIDDEN_UNITS,
                                 output_size=1).to(device)
 
+#model = model_builder.ImprovedNN(input_size=88,
+#                                hidden_units=HIDDEN_UNITS,
+#                                output_size=3).to(device)
+
+
 # Set loss and optimizer
 loss_fn = torch.nn.BCELoss()
 loss_fn_multi = torch.nn.CrossEntropyLoss() # loss function for multiclass
