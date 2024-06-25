@@ -133,8 +133,8 @@ LEARNING_RATE = 0.001
 INPUT_SIZE = 88
 OUTPUT_SIZE = 1
 
-train_json = "/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_train.json"
-test_json = "/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_valid.json"
+train_json = "/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_train_30_withBak.json"
+test_json = "/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_train_30_withBak.json"
 
 train_dataloader, test_dataloader = data_setup.create_dataloaders(
     train_json=train_json,
@@ -143,7 +143,7 @@ train_dataloader, test_dataloader = data_setup.create_dataloaders(
     batch_size=BATCH_SIZE
     )
 
-model = model_builder.MulticlassNN(input_size=INPUT_SIZE,
+model = model_builder.SimpleNN(input_size=INPUT_SIZE,
                                 hidden_units=HIDDEN_UNITIS,
                                 output_size=OUTPUT_SIZE).to(device)
 

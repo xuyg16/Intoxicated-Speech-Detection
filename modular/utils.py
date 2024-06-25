@@ -1,4 +1,5 @@
 import torch
+from torch import nn
 from pathlib import Path
 
 def save_model(model: torch.nn.Module,
@@ -33,6 +34,15 @@ def accuracy_fn(y_true, y_pred):
     correct = torch.eq(y_true, y_pred).sum().item()
     acc = (correct / len(y_pred)) * 100
     return acc
+
+
+class RMSELoss(nn.Module): # for regression 
+    def __init__(self):
+        super().__init__()
+        self.mse = nn.MSELoss()
+        
+    def forward(self,yhat,y):
+        return torch.sqrt(self.mse(yhat,y))
 
 def eval_model(model:torch.nn.Module,
                dataloader:torch.utils.data.DataLoader,
@@ -79,35 +89,39 @@ def make__random_predictions(model:torch.nn.Module, data: list, device: torch.de
 
 def load_tensorboard(dataloader, model, optimizer, loss_fn, batch_size, lr):
     # tensorboard file
-    running_loss = 0
+    running_loss = 0.0
     accuracy = 0
-    epochs = 10
+    epochs = NUM_EPOCHS
     #lr= LEARNING_RATE
 
-    writer = SummaryWriter('runs/binary_classification')
+    writer = SummaryWriter("runs/binary_classification")
     for epoch in range(epochs): # loop over the dataset multiple times
-        print('Epoch-{0} lr: {1}'.format(epoch+5, lr)) # epoch+100
+        print('Epoch-{0} lr: {1}'.format(epoch+1, lr)) 
         for i, (X, y) in enumerate(dataloader):
-            optimizer.zero_grad()
+            X, y = X.to(device), y.to(device)
             y_logit = model(X) # Forward 
+            
             loss = loss_fn(y_logit.squeeze(dim=1), y) # calculate loss
+            running_loss += loss.item() # save loss
+            optimizer.zero_grad() # zero the parameter gradients
             loss.backward() # backward loss
             optimizer.step() # optimize gradients
 
-            running_loss += loss.item() # save loss
-            pred_labels = y_logit.argmax(dim=1) # save prediction
+            pred_labels = torch.where(y_logit.squeeze(dim=1) < 0.5, 0, 1) # save prediction
             accuracy += torch.sum(pred_labels == y) # save accuracy
-
-            if i % 10 == 99:  # every 500 mini-batches...
+            
+            if i % 100 == 99:  # every 100 mini-batches...
                 steps = epoch * len(dataloader) + i # calculate steps
                 batch = i * batch_size # calculate batch
-                print("Training loss {:.3} Accuracy {:.3} Steps: {}".format(running_loss / batch, accuracy/batch, steps))
-
+                print("Training loss {:.3} Accuracy {:.3} Steps: {}".format(running_loss / batch, accuracy / batch, steps))
                 # Save accuracy and loss to Tensorboard
-                writer.add_scalar("Training loss by steps", running_loss /batch, steps)
-                writer.add_scalar("Training accuracy by steps". accuracy / batch, steps)
+                #writer.add_scalar("Training loss by steps", running_loss / batch, steps)
+                #writer.add_scalar("Training accuracy by steps", accuracy / batch, steps)
+                writer.add_scalar("training accuracy", accuracy*1000, epoch)
+                writer.add_scalar("training loss", running_loss, epoch)
+                writer.add_scalar("othergroup/epoch", epoch, epoch)
 
-        print("Accuracy: {}/{} ({:.3} %) Loss: {:.3}".format(accuracy, len(dataloader), 100. * accuracy / len(dataloader), running_loss / len(dataloader)))
+        print("Accuracy: {}/{} ({:.3} %) Loss: {:.3}".format(accuracy, len(dataloader), 100. * accuracy / len(dataloader.dataset), running_loss / len(dataloader.dataset)))
 
         # Save confusion matrix to Tensorboard
         writer.add_figure("Confusion matrix", confusion_matrix, epoch)

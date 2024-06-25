@@ -2,6 +2,11 @@ import json
 import torch
 from torch.utils.data import Dataset, DataLoader
 
+
+def collate_with_padding(features):
+    return torch.nn.utils.rnn.pad_sequence(features)
+    
+
 """ Contains various functions to prepare data for different models"""
 
 def load_data_binary(targ_json):
@@ -10,21 +15,21 @@ def load_data_binary(targ_json):
     features = []
     labels = []
     for file_name, content in data.items():
-        label = 1 if content['condiction'] == 'intoxicated' else 0 # Have to be careful to keep using 'condiCtion'
+        label = 1 if content['condition'] == 'intoxicated' else 0 # Have to be careful to keep using 'condiCtion'
         labels.append(label)
         sub_features = []
         for key, value in content.get('features', {}).items():
             sub_features.extend(value)
         features.append(sub_features)
 
-    #class_0 = 0
-    #class_1 = 0
+    class_0 = 0
+    class_1 = 0
 
-    #for i in labels:
-        #if i == 0:
-            #class_0 += 1
-        #elif i == 1:
-            #ßclass_1 += 1
+    for i in labels:
+        if i == 0:
+            class_0 += 1
+        elif i == 1:
+            class_1 += 1
     #print(f"class_0: {class_0/len(labels)}")
     #print(f"class_1: {class_1/len(labels)}")
     return features, labels
@@ -88,7 +93,7 @@ def create_dataloaders(
     )
     return train_dataloader, test_dataloader
 
-#load_data_binary("/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_train.json")
+#load_data_binary("/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_train_30_withBak.json")
 
 
 
