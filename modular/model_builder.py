@@ -15,7 +15,7 @@ class SimpleNN(nn.Module):
             nn.Linear(hidden_units, output_size),
             nn.Sigmoid()
         )
-        print(f"instanciate the model with {sum(p.numel() for p in self.parameters() if p.requires_grad)} params")
+        print(f"instantiate the model with {sum(p.numel() for p in self.parameters() if p.requires_grad)} params")
     def forward(self, input_size):
         return self.binary_classify(input_size)
     
@@ -77,7 +77,7 @@ class ImprovedNN(nn.Module):
         
         self.fc4 = nn.Linear(hidden_units, output_size)
         self.sigmoid = nn.Sigmoid()
-        print(f"instanciate the model with {sum(p.numel() for p in self.parameters() if p.requires_grad)} params")
+        print(f"instantiate the model with {sum(p.numel() for p in self.parameters() if p.requires_grad)} params")
 
     def forward(self, x):
         out = self.fc1(x)
