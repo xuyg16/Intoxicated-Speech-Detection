@@ -1,8 +1,8 @@
-import os
 import json
 import torch
 from torch.utils.data import Dataset, DataLoader
 
+""" Contains various functions to prepare data for different models"""
 
 def load_data_binary(targ_json):
     with open(targ_json, 'r') as f:
@@ -16,6 +16,17 @@ def load_data_binary(targ_json):
         for key, value in content.get('features', {}).items():
             sub_features.extend(value)
         features.append(sub_features)
+
+    #class_0 = 0
+    #class_1 = 0
+
+    #for i in labels:
+        #if i == 0:
+            #class_0 += 1
+        #elif i == 1:
+            #ßclass_1 += 1
+    #print(f"class_0: {class_0/len(labels)}")
+    #print(f"class_1: {class_1/len(labels)}")
     return features, labels
 
 
@@ -26,8 +37,8 @@ class CustomDatasetALC(Dataset):
     """
     def __init__(self, load_data_func, targ_json):
         features_list, labels_list = load_data_func(targ_json)
-        self.features = [torch.tensor(feature, dtype=torch.float) for feature in features_list]
-        self.labels = torch.tensor(load_data_func.labels, dtype=torch.long)
+        self.features = [torch.tensor(feature, dtype=torch.float32) for feature in features_list]
+        self.labels = torch.tensor(labels_list, dtype=torch.float32)
         #self.labels = labels.clone().detach()
         
     def __len__(self):
@@ -37,14 +48,12 @@ class CustomDatasetALC(Dataset):
         return self.features[idx], self.labels[idx]
     
 
-NUM_WORKERS = os.cpu_count
 def create_dataloaders(
         train_json: str,
         test_json: str,
         load_data_func,
         batch_size: int,
         #collate_fn=collate_with_padding,
-        num_workers: int=NUM_WORKERS
 ):
     """Creates training and testing(validation) DataLoaders.
 
@@ -67,16 +76,21 @@ def create_dataloaders(
         batch_size=batch_size,
         #collate_fn=collate_with_padding,
         shuffle=True,
-        num_workers=num_workers,
         pin_memory=True,
+        drop_last=True
     )
     test_dataloader = DataLoader(
         test_data,
-        batch_size=batch_size,
+        batch_size=1,
         #collate_fn=collate_with_padding,
         shuffle=False,
-        num_workers=num_workers,
         pin_memory=True,
     )
     return train_dataloader, test_dataloader
+
+#load_data_binary("/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_train.json")
+
+
+
+
 
