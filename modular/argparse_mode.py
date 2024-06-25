@@ -11,6 +11,7 @@ FUNCTION_MAP = {"binary_classfication": data_setup.load_data_binary
                 } # add functions in data_setup.
 #parser.add_argument("command", choices=FUNCTION_MAP.keys())
 
+# The best hyperparams so far are commented
 parser.add_argument("--num_epochs", default=20, type=int, # 30-50
                     help="the number of epochs to train for")
 parser.add_argument("--batch_size", default=32, type=int, # also 32
@@ -65,6 +66,7 @@ model = model_builder.SimpleNN(input_size=88,
 
 # Set loss and optimizer
 loss_fn = torch.nn.BCELoss()
+loss_fn_multi = torch.nn.CrossEntropyLoss() # loss function for multiclass
 optimizer = torch.optim.Adam(model.parameters(), 
                              lr=LEARNING_RATE)
 
