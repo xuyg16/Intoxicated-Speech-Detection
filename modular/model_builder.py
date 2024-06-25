@@ -15,6 +15,7 @@ class SimpleNN(nn.Module):
             nn.Linear(hidden_units, output_size),
             nn.Sigmoid()
         )
+        print(f"instanciate the model with {sum(p.numel() for p in self.parameters() if p.requires_grad)} params")
     def forward(self, input_size):
         return self.binary_classify(input_size)
     

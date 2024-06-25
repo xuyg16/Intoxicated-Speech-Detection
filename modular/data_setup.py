@@ -15,7 +15,7 @@ def load_data_binary(targ_json):
     features = []
     labels = []
     for file_name, content in data.items():
-        label = 1 if content['condition'] == 'intoxicated' else 0 # Have to be careful to keep using 'condiCtion'
+        label = 1 if content['condiction'] == 'intoxicated' else 0 # Have to be careful to keep using 'condiCtion'
         labels.append(label)
         sub_features = []
         for key, value in content.get('features', {}).items():

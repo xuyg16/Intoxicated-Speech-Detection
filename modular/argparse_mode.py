@@ -1,6 +1,7 @@
 import argparse
 import torch
 import data_setup, engine, model_builder
+from torch.utils.tensorboard import SummaryWriter
 from utils import save_model
 
 
@@ -76,7 +77,7 @@ optimizer = torch.optim.Adam(model.parameters(),
                              lr=LEARNING_RATE)
 
 
-
+writer = SummaryWriter("runs/binary_classification")
 # Start training with engine.py
 engine.train(model=model,
              train_dataloader=train_dataloader,
@@ -84,7 +85,8 @@ engine.train(model=model,
              loss_fn=loss_fn,
              optimizer=optimizer,
              epochs=NUM_EPOCHS,
-             device=device)
+             device=device,
+             writer=writer)
 
 # Save the model with utils.py
 save_model(model=model,

@@ -20,22 +20,24 @@ def train_step(model: torch.nn.Module,
     train_loss, train_acc = 0, 0
 
     # Loop through data loader data batches
-    for batch, (X, y)in enumerate(dataloader):
+    for batch, (input_features, ground_truth_labels)in enumerate(dataloader):
         # Send data to target device
-        X, y = X.to(device), y.to(device)
+        input_features, ground_truth_labels = input_features.to(device), ground_truth_labels.to(device)
        # print(X.shape)
 
-        y_pred = model(X)
+        y_logit = model(input_features)
 
-        loss = loss_fn(y_pred.squeeze(dim=1), y) # calculate loss
+        loss = loss_fn(y_logit.squeeze(dim=1), ground_truth_labels) # calculate loss
         train_loss += loss.item() # save loss
         optimizer.zero_grad() # zero the parameter gradients
         loss.backward() # backward loss
         optimizer.step() # optimize gradients
 
         # calculate and accumulate accuracy metric across all batches
-        y_pred_class = torch.argmax(torch.softmax(y_pred, dim=1), dim=1)
-        train_acc += (y_pred_class == y).sum().item()/len(y_pred)
+        pred_labels = torch.argmax(torch.softmax(y_logit, dim=1), dim=1)
+        # pred_labels = torch.where(y_logit.squeeze(dim=1) < 0.5, 0, 1) binary
+
+        train_acc += (pred_labels == ground_truth_labels).sum().item()/len(y_logit)
     
     # Adjusrt metircs to get average loss and accuracy per batch
     train_loss = train_loss / len(dataloader)
@@ -86,7 +88,8 @@ def train(model: torch.nn.Module,
           optimizer: torch.optim.Optimizer,
           loss_fn: torch.nn.Module,
           epochs: int,
-          device: torch.device) -> Dict[str, List]:
+          device: torch.device,
+          writer) -> Dict[str, List]:
     """Trains and tests a Pytorch model.
     Passes a target PyTorch models throgh train_step() and test_step() functions 
     for a number of epochs, training and testing the model in the same epoch loop.
@@ -121,6 +124,13 @@ def train(model: torch.nn.Module,
                                         dataloader=test_dataloader,
                                         loss_fn=loss_fn,
                                         device=device)
+        
+
+
+        writer.add_scalar("Training loss", train_loss, global_step=epoch)
+        writer.add_scalar("Training accuracy", train_acc, global_step=epoch)
+        writer.add_scalar("Test loss", test_loss, global_step=epoch)
+        writer.add_scalar("Test accuracy", test_acc, global_step=epoch)
         #print(
             #f"Epoch: {epoch+1} | "
             #f"train_loss: {train_loss:.4f} | "
