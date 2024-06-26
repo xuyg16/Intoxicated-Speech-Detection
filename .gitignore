@@ -5,3 +5,7 @@
 *.ipynb
 *.pycache
 *.json
+/Exploratory_codes/*
+/runs/*
+/models/*
+*/__pycache__/*
