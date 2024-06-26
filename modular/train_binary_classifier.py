@@ -2,8 +2,6 @@ import argparse
 import torch
 import data_setup, engine, model_builder
 from config import BinaryConfig
-from tqdm.auto import tqdm
-from torch.utils.data import DataLoader
 from torch.utils.tensorboard import SummaryWriter
 from utils import save_model
 
