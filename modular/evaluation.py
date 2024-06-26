@@ -134,7 +134,7 @@ INPUT_SIZE = 88
 OUTPUT_SIZE = 1
 
 train_json = "/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_train_30_withBak.json"
-test_json = "/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_train_30_withBak.json"
+test_json = "/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_valid_30_withBak.json"
 
 train_dataloader, test_dataloader = data_setup.create_dataloaders(
     train_json=train_json,
