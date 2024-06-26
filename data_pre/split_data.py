@@ -13,8 +13,8 @@ def split_dataset_into_splits(path_to_dataset, output_path):
 
     # calculate the number of samples for each split
     num_samples = len(dataset)
-    num_train = int(num_samples * 0.8)
-    num_val = int(num_samples * 0.1)
+    num_train = int(num_samples * 0.6)
+    num_val = int(num_samples * 0.2)
 
     # create three new dictionaries for training, validation, and testing
     train_dict = dict()
