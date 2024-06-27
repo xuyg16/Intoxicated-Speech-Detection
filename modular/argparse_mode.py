@@ -12,16 +12,16 @@ FUNCTION_MAP = {"binary_classfication": data_setup.load_data_binary
                 } # add functions in data_setup.
 #parser.add_argument("command", choices=FUNCTION_MAP.keys())
 
-parser.add_argument("--num_epochs", default=30, type=int, 
+parser.add_argument("--num_epochs", default=300, type=int, 
                     help="the number of epochs to train for")
 parser.add_argument("--batch_size", default=32, type=int,
                     help="number of samples per batch")
 parser.add_argument("--hidden_units", default=100, type=int,
                     help="number of hidden units in hidden layers")
-parser.add_argument("--learning_rate", default=0.0001, type=float,
+parser.add_argument("--learning_rate", default=0.001, type=float,
                     help="learning rate to use for model")
-parser.add_argument("--train_json", type=str, default="/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_train.json")
-parser.add_argument("--test_json", type=str, default="/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_valid.json",
+parser.add_argument("--train_json", type=str, default="/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_train_30_withBak.json")
+parser.add_argument("--test_json", type=str, default="/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_valid_30_withBak.json",
                     help="the file path to testing(validation) data")
 parser.add_argument("--loss_fn", )
 

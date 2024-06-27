@@ -1,6 +1,7 @@
 import torch
 from tqdm.auto import tqdm
 from torch.utils.data import DataLoader
+from torch.utils.tensorboard import SummaryWriter
 from typing import Dict, List, Tuple
 
 
@@ -8,6 +9,7 @@ def train_step(model: torch.nn.Module,
                dataloader: DataLoader,
                loss_fn: torch.nn.Module,
                optimizer: torch.optim.Optimizer,
+               mode: str,
                device: torch.device) -> Tuple[float,float]:
     """Trains a PyTorch model for a single epoch.
     Turns a target PyTorch model to training mode and then runs throgh 
@@ -34,8 +36,10 @@ def train_step(model: torch.nn.Module,
         optimizer.step() # optimize gradients
 
         # calculate and accumulate accuracy metric across all batches
-        pred_labels = torch.argmax(torch.softmax(y_logit, dim=1), dim=1)
-        # pred_labels = torch.where(y_logit.squeeze(dim=1) < 0.5, 0, 1) binary
+        if mode == "multiclass":
+            pred_labels = torch.argmax(torch.softmax(y_logit, dim=1), dim=1)
+        elif mode == "binary":
+            pred_labels = torch.where(y_logit.squeeze(dim=1) < 0.5, 0, 1) 
 
         train_acc += (pred_labels == ground_truth_labels).sum().item()/len(y_logit)
     
@@ -48,6 +52,7 @@ def train_step(model: torch.nn.Module,
 def test_step(model: torch.nn.Module,
               dataloader: torch.utils.data.DataLoader,
               loss_fn: torch.nn.Module,
+              mode: str,
               device: torch.device) -> Tuple[float, float]:
     """Tests a PyTorch model for a single epoch.
     Turns a target PyTorch model to  "eval" mode and then performs a forward pass only on a testing dataset"""
@@ -73,7 +78,11 @@ def test_step(model: torch.nn.Module,
             test_loss += loss.item()
 
             # Calculate and accumulate accuracy
-            test_pred_labels = test_pred_logits.argmax(dim=1)
+            if mode == "multiclass":
+                test_pred_labels = test_pred_logits.argmax(dim=1)
+            elif mode == "binary":
+                test_pred_labels = torch.where(test_pred_logits.squeeze(dim=1) < 0.5, 0, 1)
+            
             test_acc += ((test_pred_labels == y).sum().item()/len(test_pred_labels))
     
     # Adjust metrics to get average loss and accuracy per batch
@@ -88,8 +97,9 @@ def train(model: torch.nn.Module,
           optimizer: torch.optim.Optimizer,
           loss_fn: torch.nn.Module,
           epochs: int,
-          device: torch.device,
-          writer) -> Dict[str, List]:
+          writer: SummaryWriter,
+          mode: str,
+          device: torch.device) -> Dict[str, List]:
     """Trains and tests a Pytorch model.
     Passes a target PyTorch models throgh train_step() and test_step() functions 
     for a number of epochs, training and testing the model in the same epoch loop.
@@ -112,17 +122,19 @@ def train(model: torch.nn.Module,
     results = {"train_loss": [],
                "train_acc": [],
                "test_loss": [],
-               "test_acc":[]}
+               "test_acc": []}
     
     for epoch in tqdm(range(epochs)):
         train_loss, train_acc = train_step(model=model,
                                            dataloader=train_dataloader,
                                            loss_fn=loss_fn,
                                            optimizer=optimizer,
+                                           mode=mode,
                                            device=device)
         test_loss, test_acc = test_step(model=model,
                                         dataloader=test_dataloader,
                                         loss_fn=loss_fn,
+                                        mode=mode,
                                         device=device)
         
 
@@ -131,13 +143,14 @@ def train(model: torch.nn.Module,
         writer.add_scalar("Training accuracy", train_acc, global_step=epoch)
         writer.add_scalar("Test loss", test_loss, global_step=epoch)
         writer.add_scalar("Test accuracy", test_acc, global_step=epoch)
-        #print(
-            #f"Epoch: {epoch+1} | "
-            #f"train_loss: {train_loss:.4f} | "
-            #f"train_acc: {train_acc:.4f} | "
-            #f"test_loss: {test_loss:.4f} | "
-            #f"test_acc: {test_acc:.4f}"
-        #)
+
+        tqdm.write(
+            f"Epoch: {epoch+1} | "
+            f"train_acc: {train_acc * 100:.2f}% | "
+            f"train_loss: {train_loss:.3f} | "
+            f"test_acc: {test_acc* 100:.2f}% | "
+            f"test_loss: {test_loss:.3f}"
+        )
 
         # Update results dictionary
         results["train_loss"].append(train_loss)
