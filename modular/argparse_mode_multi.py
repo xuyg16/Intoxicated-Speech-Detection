@@ -1,92 +1,60 @@
 import argparse
 import torch
-import data_setup, data_setup_multi, engine, model_builder
+import data_setup, engine, model_builder
+from config import MulticlassConfig
 from torch.utils.tensorboard import SummaryWriter
 from utils import save_model
 
 
-# Create a parser
-parser = argparse.ArgumentParser(description="Get some hyparameters.")
-# Choose which function want to run
-FUNCTION_MAP = {"multi_classfication": data_setup_multi.load_data_multi
-                } # add functions in data_setup.
-#parser.add_argument("command", choices=FUNCTION_MAP.keys())
+# SEED & target device
+SEED = 42 
+torch.manual_seed(SEED)
+device = "cuda" if torch.cuda.is_available() else "cpu"
+           
 
-parser.add_argument("--num_epochs", default=30, type=int, 
-                    help="the number of epochs to train for")
-parser.add_argument("--batch_size", default=32, type=int,
-                    help="number of samples per batch")
-parser.add_argument("--hidden_units", default=16, type=int,
-                    help="number of hidden units in hidden layers")
-parser.add_argument("--learning_rate", default=0.0001, type=float,
-                    help="learning rate to use for model")
-parser.add_argument("--train_json", type=str, default="/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/VV/intoxicated-speech-detection/dataset/Functionals_train_30_withBak.json")
-parser.add_argument("--test_json", type=str, default="/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/VV/intoxicated-speech-detection/dataset/Functionals_valid_30_withBak.json",
-                    help="the file path to testing(validation) data")
-parser.add_argument("--loss_fn", )
-
-
-# Get out arguments from the parser
-args = parser.parse_args()
-
-# Setup hyperparameters    
-NUM_EPOCHS = args.num_epochs
-BATCH_SIZE = args.batch_size
-HIDDEN_UNITS = args.hidden_units
-LEARNING_RATE = args.learning_rate
-print(f"[INFO] Training a model for {NUM_EPOCHS} epochs with batch size {BATCH_SIZE} using {HIDDEN_UNITS} hidden units and a learning rate of {LEARNING_RATE}")
-
-# Setup directories
-train_json = args.train_json
-test_json = args.test_json
-print(f"[INFO] Training data file path: {train_json}")
-print(f"[INFO] Testing/validation data file path: {test_json}")
-
-# Setup load data function.
-#select_func = FUNCTION_MAP[args.command]
-
-# Setup target device
-device = "cuda:0 " if torch.cuda.is_available() else "cpu"
-torch.manual_seed(42)
-
-#load_data_func = data_setup.load_data_binary
-
-# Create DataLoaders with help from data_setup.py
-train_dataloader, test_dataloader = data_setup.create_dataloaders(
-    train_json=train_json,
-    test_json=test_json,
-    load_data_func=data_setup.load_data_multi,
-    batch_size=BATCH_SIZE
-    )
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Get some hyparameters.")
+    parser.add_argument("--num_epochs", type=int, default=MulticlassConfig.NUM_EPOCHS)
+    parser.add_argument("--batch_size", type=int, default=MulticlassConfig.BATCH_SIZE)
+    parser.add_argument("--hidden_units", type=int, default=MulticlassConfig.HIDDEN_UNITS)
+    parser.add_argument("--learning_rate", type=float, default=MulticlassConfig.LEARNING_RATE)
+    parser.add_argument("--train_json", type=str, default=MulticlassConfig.train_json)
+    parser.add_argument("--test_json", type=str, default=MulticlassConfig.test_json)
+    parser.add_argument("--mode", type=str, default="multiclass", choices=["binary", "multiclass"])
     
-# Create model with help from model_builder.py
-model = model_builder.ImprovedNN(input_size=88,
-                                hidden_units=HIDDEN_UNITS,
-                                output_size=1).to(device)
 
-# Set loss and optimizer
-loss_fn = torch.nn.BCELoss()
-optimizer = torch.optim.Adam(model.parameters(), 
-                             lr=LEARNING_RATE)
+    args = parser.parse_args()
+    print(f"[INFO] Training a model for {args.num_epochs} epochs with batch size {args.batch_size} using {args.hidden_units} hidden units and a learning rate of {args.learning_rate}")
+    print(f"[INFO] Training data file path: {args.train_json}")
+    print(f"[INFO] Testing/validation data file path: {args.test_json}")     
+
+    train_dataloader, test_dataloader = data_setup.create_dataloaders(
+        train_json=args.train_json,
+        test_json=args.test_json,
+        load_data_func=data_setup.load_data_multi,
+        batch_size=args.batch_size)
+    
+    model = model_builder.ImprovedNN(input_size=88,
+                                    hidden_units=args.hidden_units,
+                                    output_size=1).to(device)
 
 
-writer = SummaryWriter("runs/multi_classification") # before: runs/binary_classification
-# Start training with engine.py 
-engine.train(model=model,
+    loss_fn = torch.nn.CrossEntropyLoss()
+    optimizer = torch.optim.Adam(model.parameters(), 
+                                lr=args.learning_rate)
+    writer = SummaryWriter("runs/multiclass_classification")
+    engine.train(model=model,
              train_dataloader=train_dataloader,
              test_dataloader=test_dataloader,
              loss_fn=loss_fn,
              optimizer=optimizer,
-             epochs=NUM_EPOCHS,
-             device=device,
-             writer=writer)
-
-# Confusion matrix
-
-
-# Save the model with utils.py
-save_model(model=model,
+             epochs=args.num_epochs,
+             writer=writer,
+             mode=args.mode,
+             device=device)
+    
+    save_model(model=model,
                  target_dir="models",
-                 model_name="multi_model_ImprovedNN.pth")
+                 model_name="multiclass_model_SimpleNN.pth")
 
 # Import and use the function in main script.
