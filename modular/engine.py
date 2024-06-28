@@ -29,17 +29,23 @@ def train_step(model: torch.nn.Module,
 
         y_logit = model(input_features)
 
-        loss = loss_fn(y_logit, ground_truth_labels) # calculate loss
+
+        if mode == "binary":
+            loss = loss_fn(y_logit.squeeze(dim=1), ground_truth_labels)
+        elif mode == "multiclass":
+            loss = loss_fn(y_logit, ground_truth_labels) # calculate loss
+
         train_loss += loss.item() # save loss
         optimizer.zero_grad() # zero the parameter gradients
         loss.backward() # backward loss
         optimizer.step() # optimize gradients
 
         # calculate and accumulate accuracy metric across all batches
-        if mode == "multiclass":
-            pred_labels = torch.argmax(torch.softmax(y_logit, dim=1), dim=1)
-        elif mode == "binary":
+        
+        if mode == "binary":
             pred_labels = torch.where(y_logit.squeeze(dim=1) < 0.5, 0, 1) 
+        elif mode == "multiclass":
+            pred_labels = torch.argmax(y_logit, dim=1)
 
         train_acc += (pred_labels == ground_truth_labels).sum().item()/len(y_logit)
     
