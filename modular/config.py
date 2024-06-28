@@ -13,14 +13,14 @@ class BinaryConfig(object):
 
 
 
-class Multiclass(object):
+class MulticlassConfig(object):
      # path to the train data file
-    train_json = "/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_train_30_withBak.json"
+    train_json = "/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset_functionals/Functionals_train_30_withBak.json"
 
     # path to the test/validation data file
-    test_json = "/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_valid_30_withBak.json"
+    test_json = "/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset_functionals/Functionals_valid_30_withBak.json"
 
-    NUM_EPOCHS = 50
+    NUM_EPOCHS = 300
     BATCH_SIZE = 32
     HIDDEN_UNITS = 100
-    LEARNING_RATE = 0.0001
+    LEARNING_RATE = 0.001
