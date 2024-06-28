@@ -33,8 +33,7 @@ class MulticlassNN(nn.Module):
             nn.BatchNorm1d(hidden_units),
             nn.ReLU(),
             #nn.Dropout(p=0.4),
-            nn.Linear(hidden_units, output_size),
-            nn.Softmax()
+            nn.Linear(hidden_units, output_size)
         )
         print(f"instantiate the model with {sum(p.numel() for p in self.parameters() if p.requires_grad)} params")
     
