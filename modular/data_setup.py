@@ -68,10 +68,14 @@ class CustomDatasetALC(Dataset):
     put it the model, in this case, we just need drunk and sober features.
     Add a function to prepare data for multiclass classification.
     """
-    def __init__(self, load_data_func, targ_json):
+    def __init__(self, load_data_func, targ_json, mode):
         features_list, labels_list = load_data_func(targ_json)
         self.features = [torch.tensor(feature, dtype=torch.float32) for feature in features_list]
-        self.labels = torch.tensor(labels_list, dtype=torch.float32)
+        
+        if mode == "binary":
+            self.labels = torch.tensor(labels_list, dtype=torch.float32)
+        elif mode == "multiclass":
+            self.labels = torch.tensor(labels_list, dtype=torch.long)
         #self.labels = labels.clone().detach()
         
     def __len__(self):
@@ -86,6 +90,7 @@ def create_dataloaders(
         test_json: str,
         load_data_func,
         batch_size: int,
+        mode:str
         #collate_fn=collate_with_padding,
 ):
     """Creates training and testing(validation) DataLoaders.
@@ -101,8 +106,8 @@ def create_dataloaders(
     Returns:
     A tuple of (train_dataloader, test_dataloader)
     """
-    train_data = CustomDatasetALC(load_data_func, train_json)
-    test_data = CustomDatasetALC(load_data_func, test_json)
+    train_data = CustomDatasetALC(load_data_func, train_json, mode)
+    test_data = CustomDatasetALC(load_data_func, test_json, mode)
 
     train_dataloader = DataLoader(
         train_data,

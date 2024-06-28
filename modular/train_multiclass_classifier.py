@@ -25,18 +25,19 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
     print(f"[INFO] Training a model for {args.num_epochs} epochs with batch size {args.batch_size} using {args.hidden_units} hidden units and a learning rate of {args.learning_rate}")
-    print(f"[INFO] Training data file path: {args.train_json}")
-    print(f"[INFO] Testing/validation data file path: {args.test_json}")     
+    # print(f"[INFO] Training data file path: {args.train_json}")
+    # print(f"[INFO] Testing/validation data file path: {args.test_json}")     
 
     train_dataloader, test_dataloader = data_setup.create_dataloaders(
         train_json=args.train_json,
         test_json=args.test_json,
         load_data_func=data_setup.load_data_multi,
-        batch_size=args.batch_size)
+        batch_size=args.batch_size,
+        mode = args.mode)
     
-    model = model_builder.ImprovedNN(input_size=88,
+    model = model_builder.MulticlassNN(input_size=88,
                                     hidden_units=args.hidden_units,
-                                    output_size=1).to(device)
+                                    output_size=3).to(device)
 
 
     loss_fn = torch.nn.CrossEntropyLoss()
