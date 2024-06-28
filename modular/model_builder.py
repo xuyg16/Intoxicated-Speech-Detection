@@ -24,39 +24,24 @@ class SimpleNN(nn.Module):
 class MulticlassNN(nn.Module):
     def __init__(self, input_size, hidden_units, output_size):
         super().__init__()
-        self.block_1 = nn.Sequential(
-            nn.Conv2d(in_channels=input_size,
-                      out_channels=hidden_units,
-                      kernel_size=3,
-                      stride=1,
-                      padding=1),
+        self.fc = nn.Sequential(
+            nn.Linear(input_size, hidden_units),
+            nn.BatchNorm1d(hidden_units),
             nn.ReLU(),
-            nn.Conv2d(in_channels=hidden_units,
-                      out_channels=hidden_units,
-                      kernel_size=3,
-                      stride=1,
-                      padding=1),
+            #nn.Dropout(p=0.4),
+            nn.Linear(hidden_units, hidden_units),
+            nn.BatchNorm1d(hidden_units),
             nn.ReLU(),
-            nn.MaxPool2d(kernel_size=2,
-                         stride=2)
+            #nn.Dropout(p=0.4),
+            nn.Linear(hidden_units, output_size),
+            nn.Softmax()
         )
-        self.block_2 = nn.Sequential(
-            nn.Conv2d(hidden_units, hidden_units, 3, padding=1),
-            nn.ReLU(),
-            nn.Conv2d(hidden_units, hidden_units, 3, padding=1),
-            nn.ReLU(),
-            nn.MaxPool2d(2)
-        )
-        self.classifier = nn.Sequential(
-            nn.Linear(in_features=hidden_units,
-                      out_features=output_size)
-        )
+        print(f"instantiate the model with {sum(p.numel() for p in self.parameters() if p.requires_grad)} params")
+    
     def forward(self, x):
-        x = self.block_1(x)
-        x = self.block_2(x)
-        x = self.classifier(x)
-        return x
-     
+        out = self.fc(x)
+        return out
+
 
 """"
 class ImprovedNN_binary(nn.Module):

@@ -29,7 +29,7 @@ def train_step(model: torch.nn.Module,
 
         y_logit = model(input_features)
 
-        loss = loss_fn(y_logit.squeeze(dim=1), ground_truth_labels) # calculate loss
+        loss = loss_fn(y_logit, ground_truth_labels) # calculate loss
         train_loss += loss.item() # save loss
         optimizer.zero_grad() # zero the parameter gradients
         loss.backward() # backward loss
