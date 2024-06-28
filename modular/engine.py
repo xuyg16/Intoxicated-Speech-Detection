@@ -105,7 +105,8 @@ def train(model: torch.nn.Module,
           epochs: int,
           writer: SummaryWriter,
           mode: str,
-          device: torch.device) -> Dict[str, List]:
+          device: torch.device,
+          patience: int = 5) -> Dict[str, List]:
     """Trains and tests a Pytorch model.
     Passes a target PyTorch models throgh train_step() and test_step() functions 
     for a number of epochs, training and testing the model in the same epoch loop.
@@ -163,5 +164,16 @@ def train(model: torch.nn.Module,
         results["train_acc"].append(train_acc)
         results["test_loss"].append(test_loss)
         results["test_acc"].append(test_acc)
+
+        # Check for early stopping
+        if test_loss < best_loss:
+            best_loss = test_loss
+            patience_counter = 0
+        else:
+            patience_counter += 1
         
+        if patience_counter >= patience:
+            print("Early stopping triggered")
+            break
+
     return results

@@ -26,11 +26,15 @@ class MulticlassNN(nn.Module):
             nn.Linear(input_size, hidden_units),
             nn.BatchNorm1d(hidden_units),
             nn.ReLU(),
-            #nn.Dropout(p=0.4),
-            nn.Linear(hidden_units, hidden_units),
+            nn.Dropout(p=0.3),
+            nn.Linear(hidden_units, hidden_units * 2),
+            nn.BatchNorm1d(hidden_units * 2),
+            nn.ReLU(),
+            nn.Dropout(p=0.3),
+            nn.Linear(hidden_units * 2, hidden_units),
             nn.BatchNorm1d(hidden_units),
             nn.ReLU(),
-            #nn.Dropout(p=0.4),
+            nn.Dropout(p=0.3),
             nn.Linear(hidden_units, output_size)
         )
         print(f"instantiate the model with {sum(p.numel() for p in self.parameters() if p.requires_grad)} params")
