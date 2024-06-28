@@ -22,14 +22,15 @@ def load_data_binary(targ_json):
             sub_features.extend(value)
         features.append(sub_features)
 
-    class_0 = 0
-    class_1 = 0
+    # print("Labels before training:", set(labels))   
+    #class_0 = 0
+    #class_1 = 0
 
-    for i in labels:
-        if i == 0:
-            class_0 += 1
-        elif i == 1:
-            class_1 += 1
+    #for i in labels:
+    #    if i == 0:
+    #        class_0 += 1
+    #    elif i == 1:
+    #        class_1 += 1
     #print(f"class_0: {class_0/len(labels)}")
     #print(f"class_1: {class_1/len(labels)}")
     return features, labels
@@ -73,6 +74,7 @@ class CustomDatasetALC(Dataset):
         self.features = [torch.tensor(feature, dtype=torch.float32) for feature in features_list]
         self.labels = torch.tensor(labels_list, dtype=torch.float32)
         #self.labels = labels.clone().detach()
+        self.labels = self.labels.view(-1,1) # added on 28.6.
         
     def __len__(self):
         return len(self.labels)
@@ -121,7 +123,7 @@ def create_dataloaders(
     )
     return train_dataloader, test_dataloader
 
-#load_data_binary("/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_train_30_withBak.json"
+#load_data_binary("/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/VV/intoxicated-speech-detection/dataset/Functionals_train_30_withBak.json")
 
 
 
