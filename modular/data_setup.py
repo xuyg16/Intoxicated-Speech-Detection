@@ -72,13 +72,14 @@ class CustomDatasetALC(Dataset):
     def __init__(self, load_data_func, targ_json, mode):
         features_list, labels_list = load_data_func(targ_json)
         self.features = [torch.tensor(feature, dtype=torch.float32) for feature in features_list]
+        self.labels = torch.tensor(labels_list, dtype=torch.float32).view(-1, 1)  # Ensure labels are (batch_size, 1)
+       
         
         if mode == "binary":
             self.labels = torch.tensor(labels_list, dtype=torch.float32)
         elif mode == "multiclass":
             self.labels = torch.tensor(labels_list, dtype=torch.long)
         #self.labels = labels.clone().detach()
-        self.labels = self.labels.view(-1,1) # added on 28.6.
         
     def __len__(self):
         return len(self.labels)
