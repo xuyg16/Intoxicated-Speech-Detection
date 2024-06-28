@@ -38,13 +38,13 @@ def split_dataset_into_splits(path_to_dataset, output_path):
     with open(output_path, mode="w", encoding="utf8") as f:
         json.dump(combined_dict, f, indent=4)
     
-    #os.makedirs("features", exist_ok=True)
+    os.makedirs("dataset_functionals", exist_ok=True)
     # save the resulting dictionaries
-    #with open("/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_train.json", mode="w", encoding="utf8") as f:
-        #json.dump(train_dict, f)
-    #with open("/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_valid.json", mode="w", encoding="utf8") as f:
-        #json.dump(val_dict, f)
-    #with open("/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/Functionals_test.json", mode="w", encoding="utf8") as f:
-        #json.dump(test_dict, f)
+    with open("/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset_functionals/train.json", mode="w", encoding="utf8") as f:
+        json.dump(train_dict, f)
+    with open("/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset_functionals/dev.json", mode="w", encoding="utf8") as f:
+        json.dump(val_dict, f)
+    with open("/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset_functionals/test.json", mode="w", encoding="utf8") as f:
+        json.dump(test_dict, f)
 
-split_dataset_into_splits("/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/data_pre/ALL_feature_extraction.json", "/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset/ALL_Functionals.json")
+split_dataset_into_splits("/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset_functionals/ALL_Functionals_feature_extraction_bis_prompt30_withBak.json", "/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/Mandarin/intoxicated-speech-detection/dataset_functionals/ALL.json")
