@@ -1,8 +1,18 @@
 import torch
+import logging
+from utils import EarlyStopping
 from tqdm.auto import tqdm
 from torch.utils.data import DataLoader
 from torch.utils.tensorboard import SummaryWriter
 from typing import Dict, List, Tuple
+#from torch.optim.lr_scheduler import ReduceLROnPlateau
+
+
+def log_epoch_metrics(logger, epoch: int, train_loss: float, train_acc: float, test_loss: float, test_acc: float, lr: float):
+    logger.info(f"Epoch {epoch + 1}: "
+                f"Train Loss: {train_loss:.3f}, Train Accuracy: {train_acc * 100:.2f}% | "
+                f"Test Loss: {test_loss:.3f}, Test Accuracy: {test_acc * 100:.2f}% | "
+                f"Learning Rate: {lr:.6f}")
 
 
 def train_step(model: torch.nn.Module,
@@ -69,18 +79,18 @@ def test_step(model: torch.nn.Module,
 
     with torch.inference_mode():
         # Loop through DataLoader batches
-        for batch, (X, y) in enumerate(dataloader):
-            X, y = X.to(device), y.to(device)
+        for batch, (input_features, ground_truth_labels) in enumerate(dataloader):
+            input_features, ground_truth_labels = input_features.to(device), ground_truth_labels.to(device)
             #print(X.shape)
 
             # Forward pass
-            test_pred_logits = model(X)
+            test_pred_logits = model(input_features)
 
             #print(test_pred_logits)
             #print(y)
 
             # Calculate and accumulate loss
-            loss = loss_fn(test_pred_logits.squeeze(dim=1), y)
+            loss = loss_fn(test_pred_logits.squeeze(dim=1), ground_truth_labels)
             test_loss += loss.item()
 
             # Calculate and accumulate accuracy
@@ -89,7 +99,7 @@ def test_step(model: torch.nn.Module,
             elif mode == "binary":
                 test_pred_labels = torch.where(test_pred_logits.squeeze(dim=1) < 0.5, 0, 1)
             
-            test_acc += ((test_pred_labels == y).sum().item()/len(test_pred_labels))
+            test_acc += ((test_pred_labels == ground_truth_labels).sum().item()/len(test_pred_labels))
     
     # Adjust metrics to get average loss and accuracy per batch
     test_loss = test_loss / len(dataloader)
@@ -104,9 +114,11 @@ def train(model: torch.nn.Module,
           loss_fn: torch.nn.Module,
           epochs: int,
           writer: SummaryWriter,
+          scheduler: torch.optim.lr_scheduler._LRScheduler,
+          early_stopping: EarlyStopping,
           mode: str,
           device: torch.device,
-          patience: int = 5) -> Dict[str, List]:
+        ) -> Dict[str, List]:
     """Trains and tests a Pytorch model.
     Passes a target PyTorch models throgh train_step() and test_step() functions 
     for a number of epochs, training and testing the model in the same epoch loop.
@@ -130,6 +142,7 @@ def train(model: torch.nn.Module,
                "train_acc": [],
                "test_loss": [],
                "test_acc": []}
+
     
     for epoch in tqdm(range(epochs)):
         train_loss, train_acc = train_step(model=model,
@@ -151,6 +164,14 @@ def train(model: torch.nn.Module,
         writer.add_scalar("Test loss", test_loss, global_step=epoch)
         writer.add_scalar("Test accuracy", test_acc, global_step=epoch)
 
+
+        current_lr = scheduler.get_last_lr()[0]
+        log_epoch_metrics(logging.getLogger(), epoch, train_loss, train_acc, test_loss, test_acc, current_lr)
+        #logging.info(f"Epoch {epoch+1}, Train Accuracy: {train_acc * 100:.2f}, Train Loss: {train_loss:.3f}")
+        #logging.info(f"Epoch {epoch+1}, Test Accuracy: {test_acc * 100:.2f}, Test Loss: {test_loss:.3f}")
+
+    
+        
         tqdm.write(
             f"Epoch: {epoch+1} | "
             f"train_acc: {train_acc * 100:.2f}% | "
@@ -158,6 +179,7 @@ def train(model: torch.nn.Module,
             f"test_acc: {test_acc* 100:.2f}% | "
             f"test_loss: {test_loss:.3f}"
         )
+        
 
         # Update results dictionary
         results["train_loss"].append(train_loss)
@@ -165,7 +187,16 @@ def train(model: torch.nn.Module,
         results["test_loss"].append(test_loss)
         results["test_acc"].append(test_acc)
 
+        scheduler.step(test_loss)
+        #current_lr = scheduler.optimizer.param_groups[0]['lr']
+        #logging.info(f"Epoch {epoch+1}: Learning rate is {current_lr:.6f}")
+
+
         # Check for early stopping
+        early_stopping(test_loss, model)
+        if early_stopping.early_stop:
+            logging.info(f"Early stopping at epoch {epoch+1}")
+        """
         if test_loss < best_loss:
             best_loss = test_loss
             patience_counter = 0
@@ -175,5 +206,6 @@ def train(model: torch.nn.Module,
         if patience_counter >= patience:
             print("Early stopping triggered")
             break
+        """
 
     return results

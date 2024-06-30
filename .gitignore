@@ -2,7 +2,6 @@
 *.log
 *.wav
 /__pycache__/*
-*.ipynb
 *.pycache
 *.json
 /Exploratory_codes/*
@@ -11,3 +10,5 @@
 */__pycache__/*
 .DS_Store
 */config.py/*
+*.pt
+stella_main_experiment.py
