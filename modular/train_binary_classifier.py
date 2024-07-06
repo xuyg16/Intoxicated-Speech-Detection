@@ -9,19 +9,20 @@ from sklearn.model_selection import GridSearchCV
 import numpy as np
 from torch import nn
 
+torch.cuda.empty_cache() # 30.6.
 
 # SEED & target device
 SEED = 42 
 torch.manual_seed(SEED)
-device = "cuda" if torch.cuda.is_available() else "cpu"
+device = "cuda:0" if torch.cuda.is_available() else "cpu"
 
 # Addition 28.6.
-def dataloader_to_numpy(dataloader):
-    X_list, y_list = [], []
-    for X, y in dataloader:
-        X_list.append(X.numpy())
-        y_list.append(y.numpy().astype(np.int64))
-    return np.concatenate(X_list), np.concatenate(y_list)
+#def dataloader_to_numpy(dataloader):
+#    X_list, y_list = [], []
+#    for X, y in dataloader:
+#        X_list.append(X.numpy())
+#        y_list.append(y.numpy().astype(np.int64))
+#s    return np.concatenate(X_list), np.concatenate(y_list)
 
 
 if __name__ == "__main__":
@@ -52,6 +53,7 @@ if __name__ == "__main__":
     print(f"[INFO] train_dataloader: {train_dataloader}")
     print(f"[INFO] Number of batches in train_dataloader: {len(train_dataloader)}")
 
+    """
     # Convert DataLoader to numpy arrays
     X, y = dataloader_to_numpy(train_dataloader)
     # Ensure y contains only 0 and 1
@@ -75,14 +77,14 @@ if __name__ == "__main__":
 
     print(ImprovedNN_binary_model.initialize())
 
-    # Define the grid search parameters
+    # Define the grid search parameters     
     param_grid = {
-        'batch_size': [10, 16, 20, 32],
-        'max_epochs': [10, 20, 50],
+        #'batch_size': [10], # best batch_size = 10
+        #'max_epochs': [20, 40], # best epoch = 40
         'lr': [0.0001, 0.001]  
     }
 
-    # Apply GridSearchCV
+    # Apply GridSearc   hCV
     grid = GridSearchCV(estimator=ImprovedNN_binary_model, param_grid=param_grid, n_jobs=-1, cv=3)
 
     # Ensure y is in the correct shape and type
@@ -97,8 +99,15 @@ if __name__ == "__main__":
     for mean, stdev, param in zip(means, stds, params):
         print("%f (%f) with: %r" % (mean, stdev, param))
 
+    model = grid_result.best_estimator_.module_
+"""
+
+    model = model_builder.ImprovedNN_binary(input_size=88,
+                                    hidden_units=args.hidden_units,
+                                    output_size=1).to(device)
+
     loss_fn = torch.nn.BCEWithLogitsLoss()
-    optimizer = torch.optim.Adam(model.parameters(), lr=args.learning_rate)
+    optimizer = torch.optim.Adam(model.parameters(), lr=args.learning_rate) # best with: optim.Adam
     writer = SummaryWriter("runs/binary_classification")
     engine.train(
         model=model,

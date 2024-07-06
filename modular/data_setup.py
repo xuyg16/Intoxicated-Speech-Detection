@@ -15,14 +15,14 @@ def load_data_binary(targ_json):
     features = []
     labels = []
     for file_name, content in data.items():
-        label = 1 if content['condition'] == 'intoxicated' else 0 # Have to be careful to keep using 'condiCtion'
+        label = 1 if content['condition'] == 'intoxicated' else 0 
         labels.append(label)
         sub_features = []
         for key, value in content.get('features', {}).items():
             sub_features.extend(value)
         features.append(sub_features)
 
-    # print("Labels before training:", set(labels))   
+    #print("Labels before training:", set(labels))   
     #class_0 = 0
     #class_1 = 0
 
@@ -129,7 +129,7 @@ def create_dataloaders(
     )
     return train_dataloader, test_dataloader
 
-#load_data_binary("/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/VV/intoxicated-speech-detection/dataset/Functionals_train_30_withBak.json")
+#load_data_binary("/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/VV/intoxicated-speech-detection/dataset/Functionals_valid_30_withBak.json")
 
 
 

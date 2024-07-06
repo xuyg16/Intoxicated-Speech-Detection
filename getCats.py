@@ -108,7 +108,9 @@ def filter_speakers(*args):
         intersection &= set(result_dict[key])
 
     # Convert to sorted list
-    return sorted(list(intersection))
+    results=sorted(list(intersection))
+    return results
+    
 
 # Pads a list of numbers with zeros
 def pad_numbers(numbers):
@@ -156,13 +158,35 @@ def filter_keys_by_session(input_file, session_numbers):
     #    json.dump(filtered_data, outfile, indent=4)
     return filtered_data
 
-# Example usage
-numbers = filter_speakers('F') #'M', '50-64', 'Hochdeutsch'
+
+def write_json(filepath, filename, data):
+    """
+    Writes a JSON file with the content of a given variable to a specified path.
+  
+    Args:
+        filepath: The path to the directory where the file will be saved.
+        filename: The name of the file to write to.
+        data: The variable containing the data to be written.
+    """
+    # Combine path and filename to create the full path
+    full_path = os.path.join(filepath, filename)
+    with open(full_path, 'w') as f:
+      json.dump(data, f, indent=4)  # Add indentation for readability
+  
+    print(f"{filename} written to {full_path}")
+  
+
+numbers = filter_speakers('Y') #'M', '50-64', 'Hochdeutsch'
 base_path = '/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/data/ALC/'  # Path with the dirs
 session_numbers = search_files(numbers, base_path)
-input_file = '/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/VV/intoxicated-speech-detection/dataset/Functionals_valid_30_withBak.json'
+input_file = '/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/VV/intoxicated-speech-detection/dataset/Functionals_test_30_withBak.json' # ALL_Functionals_feature_extraction_bis_prompt30_withBak.json
+target_path = '/mount/studenten/arbeitsdaten-studenten1/team-lab-phonetics/2024/student_directories/VV/Intoxicated-Speech-Detection/Subsets/test'
 
-print(filter_keys_by_session(input_file, session_numbers))
+data = filter_keys_by_session(input_file,session_numbers)
 
 
+
+
+
+write_json(target_path, "subset_smo_y.json", data)
 

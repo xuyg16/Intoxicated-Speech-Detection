@@ -18,7 +18,6 @@ def train_step(model: torch.nn.Module,
 
 
     model.train()
-
     train_loss, train_acc = 0, 0
 
     # Loop through data loader data batches
@@ -126,6 +125,8 @@ def train(model: torch.nn.Module,
                   test_acc: [0.3400, 0.2973]}
     """
     
+    #scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=5, gamma=0.1)  
+
     results = {"train_loss": [],
                "train_acc": [],
                "test_loss": [],
@@ -143,7 +144,6 @@ def train(model: torch.nn.Module,
                                         loss_fn=loss_fn,
                                         mode=mode,
                                         device=device)
-        
 
 
         writer.add_scalar("Training loss", train_loss, global_step=epoch)
@@ -164,16 +164,7 @@ def train(model: torch.nn.Module,
         results["train_acc"].append(train_acc)
         results["test_loss"].append(test_loss)
         results["test_acc"].append(test_acc)
-
-        # Check for early stopping
-        if test_loss < best_loss:
-            best_loss = test_loss
-            patience_counter = 0
-        else:
-            patience_counter += 1
-        
-        if patience_counter >= patience:
-            print("Early stopping triggered")
-            break
+    
+        #scheduler.step()
 
     return results
