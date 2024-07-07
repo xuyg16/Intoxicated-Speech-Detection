@@ -6,8 +6,8 @@
 *.pycache
 *.json
 /Exploratory_codes/*
-/runs/*
-/models/*
+runs/
+models/
 */__pycache__/*
 .DS_Store
 */config.py/*
