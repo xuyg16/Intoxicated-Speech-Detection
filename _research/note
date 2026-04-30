@@ -1,0 +1,52 @@
+Opensmile config files: consists of 2 parts:
+Component manager configuration
+component configuration sections
+openSMILE comes with a bunch of predefined configs
+
+
+
+OpenSmile Features: 
+Low-Level Descriptors(LLDs):Features that are directly extracted from the speech signal. They are computed for each frame (e.g.intensity, pitch, formant frequencies, ...)
+
+Functionals: Statistical characteristics derived from the LLDs, e.g. extreme values, percentiles, average 
+
+
+
+GeMAPS:
+OpenSMILE provides predefined configs with feature sets for various applications, GeMAPS is often used in emotion classfication
+
+
+LLDs in GeMAPS:
+GeMAPS contains 18 LLDs
+Frequency related:
+pitch
+Jitter:deviations in individual consecutive F0period lengths.
+Formant1, 2
+
+Energy/Amplitude related parameters:
+Shimmer: difference of the peak amplitudes of consecutive F0 periods.
+Loudness
+Harmonics-to-noise ratio(HNR)
+
+Spectral parameters:
+Alpha Ratio;
+Hammarberg Index;
+...
+62 parameters in GeMAPS
+
+
+eGeMAPS: an extended parameter set, altogether with another 26 new parameters---- 88 in total
+
+
+
+
+
+
+
+SMOTE_original/multi_relu/300: 50 
+SMOTE_30/multi_relu/200: 
+
+
+
+
+
